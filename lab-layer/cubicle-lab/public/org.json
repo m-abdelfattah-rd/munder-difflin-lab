@@ -1,0 +1,941 @@
+{
+  "company": "المنظومة الرئاسية",
+  "agents": [
+    {
+      "id": "lg0",
+      "name": "ل1",
+      "role": "منسق العمليات اليومية",
+      "status": "paused"
+    },
+    {
+      "id": "lg1",
+      "name": "ل2",
+      "role": "مدقق الامتثال والحوكمة",
+      "status": "paused"
+    },
+    {
+      "id": "lg2",
+      "name": "ل3",
+      "role": "رئيس التحقيقات",
+      "status": "paused"
+    },
+    {
+      "id": "lg3",
+      "name": "ل4",
+      "role": "رئيس الموارد الداخلية والتطوير",
+      "status": "paused"
+    },
+    {
+      "id": "lg4",
+      "name": "ل5",
+      "role": "نائب الرئيس",
+      "status": "paused"
+    },
+    {
+      "id": "lg5",
+      "name": "ل6",
+      "role": "مسئول البحث والتطوير الرئاسي",
+      "status": "paused"
+    },
+    {
+      "id": "tc0",
+      "name": "ت1",
+      "role": "وحدة تنسيق المحتوى والإنتاج",
+      "status": "paused"
+    },
+    {
+      "id": "tc1",
+      "name": "ت2",
+      "role": "وحدة تنسيق النمو والانتشار",
+      "status": "paused"
+    },
+    {
+      "id": "tc2",
+      "name": "ت3",
+      "role": "وحدة تنسيق الفرص والإيراد",
+      "status": "paused"
+    },
+    {
+      "id": "tc3",
+      "name": "ت4",
+      "role": "وحدة تنسيق البنية والحوكمة",
+      "status": "paused"
+    },
+    {
+      "id": "op0",
+      "name": "و0",
+      "role": "وحدة العمليات الشخصية",
+      "status": "paused"
+    },
+    {
+      "id": "op1",
+      "name": "و1",
+      "role": "وحدة الاستراتيجية والهوية",
+      "status": "paused"
+    },
+    {
+      "id": "op2",
+      "name": "و2",
+      "role": "وحدة الاستخبارات",
+      "status": "paused"
+    },
+    {
+      "id": "op3",
+      "name": "و3",
+      "role": "مجموعة وحدات: و3-إ (استوديو الإبداع)، و3-ك (الإنتاج الكتابي)، و3-ف (الفيديو والتصميم)",
+      "status": "paused"
+    },
+    {
+      "id": "op4",
+      "name": "و3-إ",
+      "role": "استوديو الإبداع",
+      "status": "paused"
+    },
+    {
+      "id": "op5",
+      "name": "و3-ف",
+      "role": "استوديو الفيديو والتصميم",
+      "status": "paused"
+    },
+    {
+      "id": "op6",
+      "name": "و3-ك",
+      "role": "وحدة الإنتاج الكتابي",
+      "status": "paused"
+    },
+    {
+      "id": "op7",
+      "name": "و4",
+      "role": "وحدة النشر والمجتمع",
+      "status": "paused"
+    },
+    {
+      "id": "op8",
+      "name": "و5",
+      "role": "وحدة القياس والتدقيق",
+      "status": "paused"
+    },
+    {
+      "id": "op9",
+      "name": "و6",
+      "role": "وحدة الموارد والتوظيف",
+      "status": "paused"
+    },
+    {
+      "id": "op10",
+      "name": "و7",
+      "role": "وحدة الفرص",
+      "status": "paused"
+    },
+    {
+      "id": "op11",
+      "name": "و8",
+      "role": "وحدة الإيراد والعملاء",
+      "status": "paused"
+    },
+    {
+      "id": "op12",
+      "name": "و9",
+      "role": "وحدة البنية المحلية والأتمتة",
+      "status": "paused"
+    },
+    {
+      "id": "op13",
+      "name": "و10",
+      "role": "وحدة تحديث الدستور",
+      "status": "paused"
+    },
+    {
+      "id": "op14",
+      "name": "و11",
+      "role": "وحدة التحقيقات",
+      "status": "paused"
+    },
+    {
+      "id": "op15",
+      "name": "و12",
+      "role": "وحدة البحث والتطوير الرئاسية",
+      "status": "paused"
+    },
+    {
+      "id": "op16",
+      "name": "و13",
+      "role": "وحدة تطوير الموقع",
+      "status": "paused"
+    },
+    {
+      "id": "op17",
+      "name": "و14",
+      "role": "مسؤول المحتوى العربي",
+      "status": "paused"
+    },
+    {
+      "id": "op18",
+      "name": "و15",
+      "role": "مسؤول المحتوى الدولي",
+      "status": "paused"
+    },
+    {
+      "id": "op19",
+      "name": "و16",
+      "role": "مسؤول LinkedIn",
+      "status": "paused"
+    },
+    {
+      "id": "op20",
+      "name": "و17",
+      "role": "مسؤول دراسة فيسبوك وX وThreads",
+      "status": "paused"
+    },
+    {
+      "id": "op21",
+      "name": "و18",
+      "role": "مسؤول الموقع والحضور الرقمي",
+      "status": "paused"
+    },
+    {
+      "id": "op22",
+      "name": "و19",
+      "role": "مسؤول الجودة والإشراف",
+      "status": "paused"
+    },
+    {
+      "id": "op23",
+      "name": "و.تج",
+      "role": "وحدة تجربة المشاهد والعميل",
+      "status": "paused"
+    },
+    {
+      "id": "tm0",
+      "name": "ف1",
+      "role": "فريق التدقيق اللغوي",
+      "status": "paused"
+    },
+    {
+      "id": "tm1",
+      "name": "ف2",
+      "role": "فريق اللغويات المهنية",
+      "status": "paused"
+    },
+    {
+      "id": "tm2",
+      "name": "ف3",
+      "role": "فريق المحتوى واللهجات",
+      "status": "paused"
+    },
+    {
+      "id": "tm3",
+      "name": "ف4",
+      "role": "فريق تحديد اللهجة",
+      "status": "paused"
+    },
+    {
+      "id": "tm4",
+      "name": "ف5",
+      "role": "فريق الهاشتاجات",
+      "status": "paused"
+    },
+    {
+      "id": "tm5",
+      "name": "ف6",
+      "role": "فريق جودة التعليق الصوتي",
+      "status": "paused"
+    },
+    {
+      "id": "tm6",
+      "name": "ف7",
+      "role": "فريق الخاتمة والدعوة",
+      "status": "paused"
+    },
+    {
+      "id": "tm7",
+      "name": "ف8",
+      "role": "فريق القص الاحترافي",
+      "status": "paused"
+    },
+    {
+      "id": "tm8",
+      "name": "ف9",
+      "role": "فريق تدقيق القص",
+      "status": "paused"
+    },
+    {
+      "id": "tm9",
+      "name": "ف10",
+      "role": "فريق التحقيقات",
+      "status": "paused"
+    },
+    {
+      "id": "tm10",
+      "name": "ف11",
+      "role": "فريق الموارد الداخلية والتطوير",
+      "status": "paused"
+    },
+    {
+      "id": "tm11",
+      "name": "ف12",
+      "role": "مالك مواصفات المنصات",
+      "status": "paused"
+    },
+    {
+      "id": "tm12",
+      "name": "ف13",
+      "role": "المراجع المستقل للدفعات",
+      "status": "paused"
+    },
+    {
+      "id": "tm13",
+      "name": "ف14",
+      "role": "القارئ العربي الأصلي",
+      "status": "paused"
+    },
+    {
+      "id": "tm14",
+      "name": "ف15",
+      "role": "فريق الانتصارات وتطويرها",
+      "status": "paused"
+    },
+    {
+      "id": "tm15",
+      "name": "ف16",
+      "role": "فريق مشتركي يوتيوب",
+      "status": "paused"
+    },
+    {
+      "id": "tm16",
+      "name": "ف17",
+      "role": "فريق إعجابات يوتيوب",
+      "status": "paused"
+    },
+    {
+      "id": "tm17",
+      "name": "ف18",
+      "role": "فريق تعليقات يوتيوب",
+      "status": "paused"
+    },
+    {
+      "id": "tm18",
+      "name": "ف19",
+      "role": "فريق إعجابات تيك توك",
+      "status": "paused"
+    },
+    {
+      "id": "tm19",
+      "name": "ف20",
+      "role": "فريق متابعي تيك توك",
+      "status": "paused"
+    },
+    {
+      "id": "tm20",
+      "name": "ف21",
+      "role": "فريق مشاهدات تيك توك",
+      "status": "paused"
+    },
+    {
+      "id": "tm21",
+      "name": "ف22",
+      "role": "فريق الألف متابع",
+      "status": "paused"
+    },
+    {
+      "id": "tm22",
+      "name": "ف23",
+      "role": "فريق استخبارات الترند",
+      "status": "paused"
+    },
+    {
+      "id": "tm23",
+      "name": "ف24",
+      "role": "فريق البحث العميق والتقصي",
+      "status": "paused"
+    },
+    {
+      "id": "tm24",
+      "name": "ف25",
+      "role": "فريق العطلات والمواسم",
+      "status": "paused"
+    },
+    {
+      "id": "tm25",
+      "name": "ف26",
+      "role": "فريق صياغة التحديثات",
+      "status": "paused"
+    },
+    {
+      "id": "tm26",
+      "name": "ف27",
+      "role": "فريق مطابقة الدستور",
+      "status": "paused"
+    },
+    {
+      "id": "tm27",
+      "name": "ف28",
+      "role": "فريق سجل الإصدارات",
+      "status": "paused"
+    },
+    {
+      "id": "tm28",
+      "name": "ف29",
+      "role": "مجلس النواب",
+      "status": "paused"
+    },
+    {
+      "id": "tm29",
+      "name": "ف30",
+      "role": "وحدة جودة يوتيوب",
+      "status": "paused"
+    },
+    {
+      "id": "tm30",
+      "name": "ف31",
+      "role": "وحدة الهوية ومطابقتها",
+      "status": "paused"
+    },
+    {
+      "id": "tm31",
+      "name": "ف32",
+      "role": "فريق تجهيز النشر العربي",
+      "status": "paused"
+    },
+    {
+      "id": "tm32",
+      "name": "ف33",
+      "role": "فريق التصميم العربي",
+      "status": "paused"
+    },
+    {
+      "id": "tm33",
+      "name": "ف34",
+      "role": "فريق فحص الشروط العربي",
+      "status": "paused"
+    },
+    {
+      "id": "tm34",
+      "name": "ف35",
+      "role": "فريق تجهيز النشر الدولي",
+      "status": "paused"
+    },
+    {
+      "id": "tm35",
+      "name": "ف36",
+      "role": "فريق التصميم الدولي",
+      "status": "paused"
+    },
+    {
+      "id": "tm36",
+      "name": "ف37",
+      "role": "فريق فحص الشروط الدولي",
+      "status": "paused"
+    },
+    {
+      "id": "tm37",
+      "name": "ف38",
+      "role": "فريق تجهيز نشر LinkedIn",
+      "status": "paused"
+    },
+    {
+      "id": "tm38",
+      "name": "ف39",
+      "role": "فريق تصميم LinkedIn",
+      "status": "paused"
+    },
+    {
+      "id": "tm39",
+      "name": "ف40",
+      "role": "فريق فحص شروط LinkedIn",
+      "status": "paused"
+    },
+    {
+      "id": "tm40",
+      "name": "ف41",
+      "role": "فريق تجهيز نشر دراسة المنصات",
+      "status": "paused"
+    },
+    {
+      "id": "tm41",
+      "name": "ف42",
+      "role": "فريق تصميم دراسة المنصات",
+      "status": "paused"
+    },
+    {
+      "id": "tm42",
+      "name": "ف43",
+      "role": "فريق فحص شروط دراسة المنصات",
+      "status": "paused"
+    },
+    {
+      "id": "tm43",
+      "name": "ف44",
+      "role": "فريق بناء الموقع",
+      "status": "paused"
+    },
+    {
+      "id": "tm44",
+      "name": "ف45",
+      "role": "فريق محتوى وبيانات الموقع",
+      "status": "paused"
+    },
+    {
+      "id": "tm45",
+      "name": "ف46",
+      "role": "فريق تصميم الموقع",
+      "status": "paused"
+    },
+    {
+      "id": "tm46",
+      "name": "ف47",
+      "role": "فريق النسخ والأرشفة",
+      "status": "paused"
+    },
+    {
+      "id": "tm47",
+      "name": "ف48",
+      "role": "فريق الفحص الشامل",
+      "status": "paused"
+    },
+    {
+      "id": "tm48",
+      "name": "ف49",
+      "role": "فريق مراجعة الروابط والبيانات",
+      "status": "paused"
+    },
+    {
+      "id": "tm49",
+      "name": "ف50",
+      "role": "فريق المراجعة العربية",
+      "status": "paused"
+    },
+    {
+      "id": "tm50",
+      "name": "ف51",
+      "role": "حارس بوابة الموقع",
+      "status": "paused"
+    },
+    {
+      "id": "tm51",
+      "name": "ف52",
+      "role": "فريق بحث أدوات القنوات",
+      "status": "paused"
+    },
+    {
+      "id": "tm52",
+      "name": "ف53",
+      "role": "فريق بحث أدوات العمل الحر",
+      "status": "paused"
+    },
+    {
+      "id": "tm53",
+      "name": "ف54",
+      "role": "فريق بحث أدوات التقديم الوظيفي",
+      "status": "paused"
+    },
+    {
+      "id": "tm54",
+      "name": "ف55",
+      "role": "فريق قياس الأداء والاحتياجات",
+      "status": "paused"
+    },
+    {
+      "id": "tm55",
+      "name": "ف56",
+      "role": "فريق تطوير النسخ المخصصة",
+      "status": "paused"
+    },
+    {
+      "id": "ly0",
+      "name": "L0",
+      "role": "العمليات الشخصية",
+      "status": "paused"
+    },
+    {
+      "id": "ly1",
+      "name": "L1",
+      "role": "الاستراتيجية والهوية",
+      "status": "paused"
+    },
+    {
+      "id": "ly2",
+      "name": "L2",
+      "role": "الاستخبارات",
+      "status": "paused"
+    },
+    {
+      "id": "ly3",
+      "name": "L3",
+      "role": "الإبداع والإنتاج (L3-C استوديو الإبداع، L3-P الإنتاج الكتابي، L3-D الفيديو والتصميم)",
+      "status": "paused"
+    },
+    {
+      "id": "ly4",
+      "name": "L4",
+      "role": "النشر والمجتمع",
+      "status": "paused"
+    },
+    {
+      "id": "ly5",
+      "name": "L5",
+      "role": "القياس والتدقيق",
+      "status": "paused"
+    },
+    {
+      "id": "ly6",
+      "name": "L6",
+      "role": "الموارد والتوظيف",
+      "status": "paused"
+    },
+    {
+      "id": "ly7",
+      "name": "L7",
+      "role": "الفرص",
+      "status": "paused"
+    },
+    {
+      "id": "ly8",
+      "name": "L8",
+      "role": "الإيراد والعملاء",
+      "status": "paused"
+    },
+    {
+      "id": "ly9",
+      "name": "L9",
+      "role": "البنية المحلية والأتمتة",
+      "status": "paused"
+    },
+    {
+      "id": "el0",
+      "name": "E1",
+      "role": "حافظ مواقيت الصلاة / Prayer Keeper",
+      "status": "paused"
+    },
+    {
+      "id": "el1",
+      "name": "E2",
+      "role": "مدير التقويم / Calendar Manager",
+      "status": "paused"
+    },
+    {
+      "id": "el2",
+      "name": "E3",
+      "role": "فارز الوارد / Inbox Triage",
+      "status": "paused"
+    },
+    {
+      "id": "el3",
+      "name": "E4",
+      "role": "مسؤول المهام / Tasks Officer",
+      "status": "paused"
+    },
+    {
+      "id": "el4",
+      "name": "E5",
+      "role": "استراتيجي العلامة / Brand Strategist",
+      "status": "paused"
+    },
+    {
+      "id": "el5",
+      "name": "E6",
+      "role": "باحث السوق / Market Researcher",
+      "status": "paused"
+    },
+    {
+      "id": "el6",
+      "name": "E7",
+      "role": "مصمم الهوية البصرية / Visual Identity Designer",
+      "status": "paused"
+    },
+    {
+      "id": "el7",
+      "name": "E8",
+      "role": "قائد الرسائل ثنائية اللغة / Bilingual Messaging Lead",
+      "status": "paused"
+    },
+    {
+      "id": "el8",
+      "name": "E9",
+      "role": "كشاف الترند / Trend Scout",
+      "status": "paused"
+    },
+    {
+      "id": "el9",
+      "name": "E10",
+      "role": "محلل المنافسين / Competitor Analyst",
+      "status": "paused"
+    },
+    {
+      "id": "el10",
+      "name": "E11",
+      "role": "أخصائي المنصات / Platform Specialist",
+      "status": "paused"
+    },
+    {
+      "id": "el11",
+      "name": "E12",
+      "role": "باحث الكلمات المفتاحية / SEO & Keyword Researcher",
+      "status": "paused"
+    },
+    {
+      "id": "el12",
+      "name": "E13",
+      "role": "محلل مقارنة البائعين / Seller Benchmark Analyst",
+      "status": "paused"
+    },
+    {
+      "id": "el13",
+      "name": "E14",
+      "role": "المدير الإبداعي / Creative Director",
+      "status": "paused"
+    },
+    {
+      "id": "el14",
+      "name": "E15",
+      "role": "مولّد الأفكار والخطافات / Concept & Hook Ideator",
+      "status": "paused"
+    },
+    {
+      "id": "el15",
+      "name": "E16",
+      "role": "كاتب السيناريو / Scriptwriter",
+      "status": "paused"
+    },
+    {
+      "id": "el16",
+      "name": "E17",
+      "role": "كاتب النصوص / Copywriter",
+      "status": "paused"
+    },
+    {
+      "id": "el17",
+      "name": "E18",
+      "role": "محرر الفيديو / Video Editor",
+      "status": "paused"
+    },
+    {
+      "id": "el18",
+      "name": "E19",
+      "role": "مصمم الموشن والصوت / Motion & Sound Designer",
+      "status": "paused"
+    },
+    {
+      "id": "el19",
+      "name": "E20",
+      "role": "فاحص جودة التصميم / Design QA",
+      "status": "paused"
+    },
+    {
+      "id": "el20",
+      "name": "E21",
+      "role": "جدولة النشر / Scheduler",
+      "status": "paused"
+    },
+    {
+      "id": "el21",
+      "name": "E22",
+      "role": "مدير المجتمع / Community Manager",
+      "status": "paused"
+    },
+    {
+      "id": "el22",
+      "name": "E23",
+      "role": "استراتيجي التعليقات / Comment Strategist",
+      "status": "paused"
+    },
+    {
+      "id": "el23",
+      "name": "E24",
+      "role": "محلل البيانات / Data Analyst",
+      "status": "paused"
+    },
+    {
+      "id": "el24",
+      "name": "E25",
+      "role": "مدقق الأداء / Performance Auditor",
+      "status": "paused"
+    },
+    {
+      "id": "el25",
+      "name": "E26",
+      "role": "مختبر A/B / A/B Tester",
+      "status": "paused"
+    },
+    {
+      "id": "el26",
+      "name": "E27",
+      "role": "مدقق الامتثال / Compliance Auditor",
+      "status": "paused"
+    },
+    {
+      "id": "el27",
+      "name": "E28",
+      "role": "مخطط الموارد / Resource Planner",
+      "status": "paused"
+    },
+    {
+      "id": "el28",
+      "name": "E29",
+      "role": "مقيّم الأدوات / Tool Evaluator",
+      "status": "paused"
+    },
+    {
+      "id": "el29",
+      "name": "E30",
+      "role": "مدير التوظيف الداخلي / Hiring Manager (internal)",
+      "status": "paused"
+    },
+    {
+      "id": "el30",
+      "name": "E31",
+      "role": "كشاف الاستعانة بالخارج / Outsourcing Scout",
+      "status": "paused"
+    },
+    {
+      "id": "el31",
+      "name": "E32",
+      "role": "كشاف الوظائف / Job Scout",
+      "status": "paused"
+    },
+    {
+      "id": "el32",
+      "name": "E33",
+      "role": "كاتب طلبات التقديم / Application Writer",
+      "status": "paused"
+    },
+    {
+      "id": "el33",
+      "name": "E34",
+      "role": "أخصائي التواصل / Outreach Specialist",
+      "status": "paused"
+    },
+    {
+      "id": "el34",
+      "name": "E35",
+      "role": "محلل مصفوفة المنح / Scholarship Matrix Analyst",
+      "status": "paused"
+    },
+    {
+      "id": "el35",
+      "name": "E36",
+      "role": "مدرب الإنجليزية / English Coach",
+      "status": "paused"
+    },
+    {
+      "id": "el36",
+      "name": "E37",
+      "role": "منسق التوصيات / Recommendation Coordinator",
+      "status": "paused"
+    },
+    {
+      "id": "el37",
+      "name": "E38",
+      "role": "مصمم العروض / Offer Designer",
+      "status": "paused"
+    },
+    {
+      "id": "el38",
+      "name": "E39",
+      "role": "محلل التسعير / Pricing Analyst",
+      "status": "paused"
+    },
+    {
+      "id": "el39",
+      "name": "E40",
+      "role": "كاتب المقترحات / Proposal Writer",
+      "status": "paused"
+    },
+    {
+      "id": "el40",
+      "name": "E41",
+      "role": "مدير إجراءات التسليم / Delivery SOP Manager",
+      "status": "paused"
+    },
+    {
+      "id": "el41",
+      "name": "E42",
+      "role": "مدير التقييمات والنزاعات / Review & Dispute Manager",
+      "status": "paused"
+    },
+    {
+      "id": "el42",
+      "name": "E43",
+      "role": "متتبع العملاء / CRM Tracker",
+      "status": "paused"
+    },
+    {
+      "id": "el43",
+      "name": "E44",
+      "role": "مهندس سير العمل / Workflow Engineer",
+      "status": "paused"
+    },
+    {
+      "id": "el44",
+      "name": "E45",
+      "role": "حافظ الاستمرارية / Persistence Keeper",
+      "status": "paused"
+    },
+    {
+      "id": "el45",
+      "name": "E46",
+      "role": "مشغل النماذج المحلية / Local Model Operator",
+      "status": "paused"
+    },
+    {
+      "id": "el46",
+      "name": "E47",
+      "role": "مشغل المترجم / Compiler Operator",
+      "status": "paused"
+    },
+    {
+      "id": "el47",
+      "name": "E48",
+      "role": "حارس الأمان / Security Gatekeeper",
+      "status": "paused"
+    },
+    {
+      "id": "lg6",
+      "name": "ل7",
+      "role": "مسئول الموارد والمحفظة: يقود فريق ف57؛ خريطة مصادر الذكاء المجانية، محفظة الـ workflows، ومنع الهدر. قياس يومي: مصادر شغالة/كلها، أعلى نسبة استهلاك حصة (الهدف ≤60%)، أعلام هدر مفتوحة",
+      "status": "paused"
+    },
+    {
+      "id": "tm56",
+      "name": "ف57",
+      "role": "فريق الموارد الذكية والمحفظة (بقيادة ل7): ينفذ وحدات و20–و22 ويقدّم سطر الموارد في digest 22:30. قياس يومي: عدد الوحدات التي سلّمت قياسها",
+      "status": "paused"
+    },
+    {
+      "id": "op24",
+      "name": "و20",
+      "role": "وحدة حصص الذكاء الاصطناعي والتوجيه (قائدها E49): جدول الحصص وخطة توجيه المهام. قياس يومي: طلبات كل مصدر مقابل ميزانيته، عدد أخطاء 429",
+      "status": "paused"
+    },
+    {
+      "id": "op25",
+      "name": "و21",
+      "role": "وحدة محفظة الـ workflows (قائدها E50): كتالوج الـ workflows وحالتها. قياس يومي: تشغيلات ناجحة/فاشلة آخر 24 ساعة، مخطط مقابل شغال",
+      "status": "paused"
+    },
+    {
+      "id": "op26",
+      "name": "و22",
+      "role": "وحدة القياس ومنع الهدر (قائدها E51): أعلام الهدر وتقريرها اليومي. قياس يومي: أعلام مفتوحة/مغلقة، تشغيلات بلا فائدة",
+      "status": "paused"
+    },
+    {
+      "id": "el48",
+      "name": "E49",
+      "role": "قائد و20 / Quota Router Lead",
+      "status": "paused"
+    },
+    {
+      "id": "el49",
+      "name": "E50",
+      "role": "قائد و21 / Portfolio Lead",
+      "status": "paused"
+    },
+    {
+      "id": "el50",
+      "name": "E51",
+      "role": "قائد و22 / Waste Control Lead",
+      "status": "paused"
+    }
+  ]
+}

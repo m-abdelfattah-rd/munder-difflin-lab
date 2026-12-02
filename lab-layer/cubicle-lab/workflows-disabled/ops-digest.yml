@@ -1,0 +1,91 @@
+name: ops-digest
+on:
+  schedule:
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ops-digest
+  cancel-in-progress: false
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: digest via Gemini (one call, measured)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error, datetime
+          key = os.environ.get("GEMINI_API_KEY", "")
+          now = datetime.datetime.now(datetime.timezone.utc)
+          today = now.strftime("%Y-%m-%d")
+          try: u = json.load(open("public/usage.json"))
+          except Exception: u = {}
+          g = u.get("gemini", {})
+          if g.get("day") != today:
+              g.update({"day": today, "calls_today": 0, "prompt_tokens_today": 0, "output_tokens_today": 0})
+          g.setdefault("calls_total", 0)
+          g["last_status"] = "no_key"
+          digest = {"generated_at": now.isoformat(), "source": "gemini", "text": None}
+          if key:
+              def call(url, body=None):
+                  req = urllib.request.Request(url, data=None if body is None else json.dumps(body).encode(),
+                      headers={"Content-Type": "application/json", "x-goog-api-key": key})
+                  return json.load(urllib.request.urlopen(req, timeout=25))
+              try:
+                  models = call("https://generativelanguage.googleapis.com/v1beta/models")["models"]
+                  import re
+                  cands = []
+                  for m in models:
+                      mm = re.match(r"models/gemini-(\d+(?:\.\d+)?)-flash(-lite)$", m["name"])
+                      if mm and "generateContent" in m.get("supportedGenerationMethods", []):
+                          cands.append((float(mm.group(1)), 1 if mm.group(2) else 0, m["name"]))
+                  cands.sort()
+                  g["tried"] = [c[2] for c in cands][-2:]
+                  model = None
+                  for _, _, nm in list(reversed(cands))[:2]:
+                      try:
+                          r = call("https://generativelanguage.googleapis.com/v1beta/%s:generateContent" % nm,
+                                   {"contents": [{"parts": [{"text": "ping"}]}], "generationConfig": {"maxOutputTokens": 5}})
+                          model = nm; break
+                      except Exception as e:
+                          g["last_status"] = "%s_%s" % (getattr(e, "code", type(e).__name__), nm)
+                  g["model"] = model
+                  radar = json.load(open("public/radar.json"))
+                  items = []
+                  for k, v in radar.get("teams", {}).items():
+                      if isinstance(v, list):
+                          for e in v[:3]:
+                              items.append("%s: %s (%s نجمة)" % (k, e.get("repo"), e.get("stars")))
+                  prompt = "لخّص في 5 أسطر عربية بسيطة أهم ما وجده رادار البحث التالي، وسطر واحد صريح عن عيب فيه:\n" + "\n".join(items[:15])
+                  r = call("https://generativelanguage.googleapis.com/v1beta/%s:generateContent" % model,
+                           {"contents": [{"parts": [{"text": prompt}]}]})
+                  digest["text"] = r["candidates"][0]["content"]["parts"][0]["text"]
+                  um = r.get("usageMetadata", {})
+                  g["calls_today"] += 1; g["calls_total"] += 1
+                  g["prompt_tokens_today"] += um.get("promptTokenCount", 0)
+                  g["output_tokens_today"] += um.get("candidatesTokenCount", 0)
+                  g["last_status"] = "ok"
+              except urllib.error.HTTPError as e:
+                  g["last_status"] = "http_%d" % e.code
+              except Exception as e:
+                  g["last_status"] = "error_" + type(e).__name__
+          g["last_run"] = now.isoformat()
+          u["gemini"] = g
+          u["note"] = "measured by ops-digest only; other sources are not wired (غير مقاس)"
+          json.dump(u, open("public/usage.json", "w"), ensure_ascii=False, indent=1)
+          json.dump(digest, open("public/digest.json", "w"), ensure_ascii=False, indent=1)
+          print("status:", g["last_status"], "model:", g.get("model"))
+          PY
+      - name: commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "ops-digest-bot"
+          git config user.email "ops-digest-bot@users.noreply.github.com"
+          git add public/usage.json public/digest.json
+          git diff --cached --quiet && echo "no change" || (git commit -m "ops-digest: measured usage + digest" && git push && gh workflow run pages.yml)

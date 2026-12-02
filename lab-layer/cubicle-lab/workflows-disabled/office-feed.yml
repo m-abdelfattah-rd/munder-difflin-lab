@@ -1,0 +1,83 @@
+name: office-feed
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: generate agents.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, datetime
+          org = json.load(open('public/org.json'))
+          # live signal: latest commit authored by the R&D account in any of our repos
+          repos = ["m-abdelfattah-rd/cubicle", "m-abdelfattah-rd/open-ATS", "m-abdelfattah-rd/amagi-clipper"]
+          now = datetime.datetime.now(datetime.timezone.utc)
+          latest = None
+          latest_msg = None
+          for r in repos:
+              try:
+                  out = subprocess.run(["gh","api",f"repos/{r}/commits?per_page=1","--jq",".[0].commit | (.author.date + \"|\" + (.message | split(\"\\n\")[0]))"],capture_output=True,text=True,timeout=30).stdout.strip()
+                  if not out: continue
+                  dt_s, msg = out.split("|",1)
+                  dt = datetime.datetime.fromisoformat(dt_s.replace("Z","+00:00"))
+                  if latest is None or dt > latest: latest, latest_msg = dt, f"{r.split('/')[1]}: {msg}"
+              except Exception:
+                  pass
+          active = latest is not None and (now - latest) < datetime.timedelta(hours=2)
+          RD = set(["lg5","op15","tm51","tm52","tm53","tm54","tm55"])
+          # layer workflow evidence: a layer's members run only if its layer-cycle check passed within 2h
+          try:
+              wf = json.load(open('public/workflows.json'))
+              cyc = json.load(open('public/cycles.json'))
+          except Exception:
+              wf, cyc = {"agent_layer": {}}, {"layers": {}}
+          layer_ok = {}
+          for ln, r in cyc.get("layers", {}).items():
+              try:
+                  t = datetime.datetime.fromisoformat(r["at"])
+                  layer_ok[int(ln)] = bool(r["ok"]) and (now - t) < datetime.timedelta(hours=2)
+              except Exception:
+                  pass
+          LNAME = {l["layer"]: l["sub"] for l in wf.get("layers", [])}
+          agents = []
+          for a in org["agents"]:
+              a = dict(a)
+              a["since"] = "2026-11-30"
+              a["completedAt"] = None
+              ln = wf.get("agent_layer", {}).get(a["id"])
+              if a["id"] not in RD and ln is not None and layer_ok.get(ln):
+                  a["status"] = "running"
+                  a["task"] = {"id": "WF", "title": ("layer-cycle L%d: %s" % (ln, LNAME.get(ln, "")))[:120]}
+                  agents.append(a)
+                  continue
+              if a["id"] in RD and active:
+                  a["status"] = "running"
+                  a["task"] = {"id":"AUTO","title": (latest_msg or "نشاط بحث وتطوير")[:120]}
+              else:
+                  a["status"] = "paused"
+                  a.pop("task", None)
+              agents.append(a)
+          feed = {"company": org["company"], "agents": agents}
+          tmp = "public/agents.json.tmp"
+          with open(tmp,"w") as f: json.dump(feed,f,ensure_ascii=False,indent=1)
+          os.replace(tmp,"public/agents.json")
+          print("feed written; l6 active =", active)
+          PY
+      - name: commit feed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "office-feed-bot"
+          git config user.email "office-feed-bot@users.noreply.github.com"
+          git add public/agents.json public/org.json
+          git diff --cached --quiet && echo "no change" || (git commit -m "office-feed: refresh agents.json" && git push && gh workflow run pages.yml)
+

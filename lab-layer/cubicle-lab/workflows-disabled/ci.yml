@@ -1,0 +1,32 @@
+name: CI
+
+# The inherited fork tests (npm test, Copilot desktop) belong to the upstream app
+# and fail on this site. This check covers what the repo actually ships: public/.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - ".github/workflows/radar.yml"
+      - ".github/workflows/layers-ops.yml"
+      - ".github/workflows/office-feed.yml"
+      - ".github/workflows/quality-gate.yml"
+      - ".github/workflows/pages.yml"
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  site-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: public/ files exist and JSON parses
+        run: |
+          node -e '
+          const fs=require("fs");
+          for (const f of ["index.html","command.html","scene.html"]) if(!fs.existsSync("public/"+f)) throw new Error("missing public/"+f);
+          for (const f of fs.readdirSync("public").filter(x=>x.endsWith(".json"))) { JSON.parse(fs.readFileSync("public/"+f,"utf8")); console.log("ok", f); }
+          '

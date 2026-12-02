@@ -1,0 +1,75 @@
+{
+ "frozen_at": "2026-11-30T17:52:07.721061+00:00",
+ "protocol_version": "v1",
+ "seed": 20261130,
+ "generator_model": "models/gemini-3.5-flash-lite",
+ "generator_temperature": 0.2,
+ "evaluator_model": "models/gemma-4-31b-it",
+ "evaluator_same_family": false,
+ "evaluator_note": "evaluator is a different family than the generator",
+ "radar_sha256": "acc7da4d2574ac9e3199a67eb729812da3e6671672f695e9b836b1b65c084f18",
+ "files": {
+  "PROTOCOL.md": {
+   "sha256": "30702b6e3f19203b185d18b34eb5a42efd90d689d4ee23037930209c94d52243",
+   "last_commit": "9df86e664c0a7895c1f80089e6dd75e4c04b2ea7"
+  },
+  "common.py": {
+   "sha256": "1ff877172ab002f7f448115ab9b2859b05f8bdf0fe7c2c2c70c17f48401b00b5",
+   "last_commit": "9df86e664c0a7895c1f80089e6dd75e4c04b2ea7"
+  },
+  "elements.py": {
+   "sha256": "b1579881c2f8f76ebb3bb034f601131f93993cc74da32194c566e2e91fab82ae",
+   "last_commit": "9df86e664c0a7895c1f80089e6dd75e4c04b2ea7"
+  },
+  "make_split.py": {
+   "sha256": "478440694cdee8a366a51fe66fa9f325cc4d3d77e5bfb845b8d40df8844fb1eb",
+   "last_commit": "9df86e664c0a7895c1f80089e6dd75e4c04b2ea7"
+  },
+  "split.json": {
+   "sha256": "3c9442921c5c364788b7ea8148c6bc376748dc131eadf2bba227078fe834a176",
+   "last_commit": "9df86e664c0a7895c1f80089e6dd75e4c04b2ea7"
+  },
+  "gen.py": {
+   "sha256": "a0910cb1d4628f39ba90661630a2910aca5c3410b367b5edcbc1412c5bdfb720",
+   "last_commit": "9df86e664c0a7895c1f80089e6dd75e4c04b2ea7"
+  },
+  "make_controls.py": {
+   "sha256": "912a4ffc3c1fcfbd23b4376e790c7e3b14b315e2bb2726f73be014eac1ae04da",
+   "last_commit": "9df86e664c0a7895c1f80089e6dd75e4c04b2ea7"
+  },
+  "make_blind.py": {
+   "sha256": "4e2433ca30913259ece77ee444c3770ec7f21fb22ed45681bfb47deea2150799",
+   "last_commit": "9df86e664c0a7895c1f80089e6dd75e4c04b2ea7"
+  },
+  "score_rules.py": {
+   "sha256": "9a23552279920a45115c71f9344166acbe27beb8aaa951e045adfc1b1c67bdf6",
+   "last_commit": "9df86e664c0a7895c1f80089e6dd75e4c04b2ea7"
+  },
+  "arms.py": {
+   "sha256": "df7e2567a32e141c5666d9c821ac9160924dd1691958845b82ca46b135733577",
+   "last_commit": "9df86e664c0a7895c1f80089e6dd75e4c04b2ea7"
+  },
+  "eval_model.py": {
+   "sha256": "d4cf3af4e1cde9fbb9b0a3b9dba6da6e80ab335d7396c7b599637d2f50e11a38",
+   "last_commit": "9df86e664c0a7895c1f80089e6dd75e4c04b2ea7"
+  },
+  "freeze.py": {
+   "sha256": "7a5f666852a1a1422bfd74f36fae416702e289cd12e2752dc1e74216094b8b76",
+   "last_commit": "e3eeb469f570d2289774854d53251aa9fe46a6d5"
+  }
+ },
+ "thresholds": {
+  "critical_fail_among_gate_passed": 0,
+  "gate_passed_confirmed_min": 0.9,
+  "planted_defect_recall_min": 0.9,
+  "gate_false_positive_max": 0.15,
+  "kappa_min": 0.6,
+  "rewrite_adopt": "blind paired win on grounding, bootstrap 95% interval excludes 0, no loss on other axes, failure rate < 5%"
+ },
+ "evaluator_call_cap_per_day": 10,
+ "generation_runs": 3,
+ "arm_repeat_subset": 5,
+ "human_sample": "100% critical/disagreement, 20% passes (min 5), 10% fails (min 3)",
+ "daily_gemini_cap": 500,
+ "spacing_seconds": 6
+}

@@ -1,0 +1,742 @@
+{
+"generated_at": "2026-11-30T19:18:52.094054+00:00",
+"note": "keyless measurement of public data; not the agent's own creative work",
+"elements": {
+"lg0": {
+"probe": "fresh:public/health.json",
+"ok": true,
+"info": {
+"age_h": 2.0,
+"max_h": 30
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"lg1": {
+"probe": "json:public/org.json",
+"ok": true,
+"info": {
+"items": 156
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"lg2": {
+"probe": "fresh:public/radar.json",
+"ok": true,
+"info": {
+"age_h": 6.6,
+"max_h": 30
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"lg3": {
+"probe": "workflow:layer-cycle.yml",
+"ok": true,
+"info": {
+"runs": 2,
+"success": 2
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"lg4": {
+"probe": "json:public/org.json",
+"ok": true,
+"info": {
+"items": 156
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"lg5": {
+"probe": "json:public/resources.json",
+"ok": true,
+"info": {
+"items": 8
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tc0": {
+"probe": "repo:resumatch",
+"ok": true,
+"info": {
+"pushed_days_ago": 0.7,
+"open_issues": 0,
+"stars": 0
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tc1": {
+"probe": "url:m-abdelfattah-rd.github.io/cubicle/",
+"ok": true,
+"info": {
+"status": 200,
+"ms": 169
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tc2": {
+"probe": "repo:open-ATS",
+"ok": true,
+"info": {
+"pushed_days_ago": 0.4,
+"open_issues": 0,
+"stars": 0
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tc3": {
+"probe": "workflow:office-feed.yml",
+"ok": true,
+"info": {
+"runs": 5,
+"success": 5
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op0": {
+"probe": "url:api.aladhan.com/v1/timingsByCity?city=Ca",
+"ok": true,
+"info": {
+"status": 200,
+"ms": 608
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op4": {
+"probe": "repo:amagi-clipper",
+"ok": true,
+"info": {
+"pushed_days_ago": 0.5,
+"open_issues": 0,
+"stars": 0
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op6": {
+"probe": "repo:popcaps",
+"ok": true,
+"info": {
+"pushed_days_ago": 0.7,
+"open_issues": 0,
+"stars": 0
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op8": {
+"probe": "workflow:quality-gate.yml",
+"ok": true,
+"info": {
+"runs": 5,
+"success": 4
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op9": {
+"probe": "json:public/usage.json",
+"ok": true,
+"info": {
+"items": 9
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op10": {
+"probe": "url:api.github.com/rate_limit",
+"ok": true,
+"info": {
+"status": 200,
+"ms": 124
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op11": {
+"probe": "fresh:public/digest.json",
+"ok": true,
+"info": {
+"age_h": 5.5,
+"max_h": 30
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op12": {
+"probe": "workflow:ops-digest.yml",
+"ok": true,
+"info": {
+"runs": 4,
+"success": 4
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op13": {
+"probe": "json:public/agents.json",
+"ok": true,
+"info": {
+"items": 156
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op15": {
+"probe": "layer-cycle:L6",
+"ok": true,
+"info": {
+"layer_check": true
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op16": {
+"probe": "url:api.github.com/rate_limit",
+"ok": true,
+"info": {
+"status": 200,
+"ms": 127
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op19": {
+"probe": "url:m-abdelfattah-rd.github.io/cubicle/struc",
+"ok": true,
+"info": {
+"status": 200,
+"ms": 121
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op20": {
+"probe": "workflow:pages.yml",
+"ok": true,
+"info": {
+"runs": 5,
+"success": 4
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op21": {
+"probe": "fresh:public/cycles.json",
+"ok": true,
+"info": {
+"age_h": 0.3,
+"max_h": 3
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op22": {
+"probe": "workflow:ci.yml",
+"ok": false,
+"info": {
+"runs": 5,
+"success": 3
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op23": {
+"probe": "layer-cycle:L5",
+"ok": true,
+"info": {
+"layer_check": true
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm10": {
+"probe": "workflow:layer-cycle.yml",
+"ok": true,
+"info": {
+"runs": 2,
+"success": 2
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm11": {
+"probe": "json:public/org.json",
+"ok": true,
+"info": {
+"items": 156
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm12": {
+"probe": "workflow:quality-gate.yml",
+"ok": true,
+"info": {
+"runs": 5,
+"success": 4
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm13": {
+"probe": "workflow:ci.yml",
+"ok": false,
+"info": {
+"runs": 5,
+"success": 3
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm15": {
+"probe": "fresh:public/cycles.json",
+"ok": true,
+"info": {
+"age_h": 0.3,
+"max_h": 3
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm16": {
+"probe": "url:m-abdelfattah-rd.github.io/cubicle/",
+"ok": true,
+"info": {
+"status": 200,
+"ms": 24
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm17": {
+"probe": "url:m-abdelfattah-rd.github.io/cubicle/struc",
+"ok": true,
+"info": {
+"status": 200,
+"ms": 30
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm18": {
+"probe": "workflow:pages.yml",
+"ok": true,
+"info": {
+"runs": 5,
+"success": 4
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm19": {
+"probe": "fresh:public/cycles.json",
+"ok": true,
+"info": {
+"age_h": 0.3,
+"max_h": 3
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm20": {
+"probe": "url:m-abdelfattah-rd.github.io/cubicle/",
+"ok": true,
+"info": {
+"status": 200,
+"ms": 24
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm24": {
+"probe": "repo:open-ATS",
+"ok": true,
+"info": {
+"pushed_days_ago": 0.4,
+"open_issues": 0,
+"stars": 0
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm26": {
+"probe": "repo:cubicle",
+"ok": true,
+"info": {
+"pushed_days_ago": 0.0,
+"open_issues": 1,
+"stars": 0
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm27": {
+"probe": "json:public/org.json",
+"ok": true,
+"info": {
+"items": 156
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm28": {
+"probe": "json:public/agents.json",
+"ok": true,
+"info": {
+"items": 156
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm29": {
+"probe": "layer-cycle:L5",
+"ok": true,
+"info": {
+"layer_check": true
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm33": {
+"probe": "url:m-abdelfattah-rd.github.io/cubicle/struc",
+"ok": true,
+"info": {
+"status": 200,
+"ms": 28
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm36": {
+"probe": "workflow:pages.yml",
+"ok": true,
+"info": {
+"runs": 5,
+"success": 4
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm37": {
+"probe": "fresh:public/cycles.json",
+"ok": true,
+"info": {
+"age_h": 0.3,
+"max_h": 3
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm39": {
+"probe": "url:m-abdelfattah-rd.github.io/cubicle/",
+"ok": true,
+"info": {
+"status": 200,
+"ms": 24
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm40": {
+"probe": "url:m-abdelfattah-rd.github.io/cubicle/struc",
+"ok": true,
+"info": {
+"status": 200,
+"ms": 30
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm42": {
+"probe": "workflow:office-feed.yml",
+"ok": true,
+"info": {
+"runs": 5,
+"success": 5
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm43": {
+"probe": "workflow:ops-digest.yml",
+"ok": true,
+"info": {
+"runs": 4,
+"success": 4
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm44": {
+"probe": "url:api.github.com/rate_limit",
+"ok": true,
+"info": {
+"status": 200,
+"ms": 124
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm46": {
+"probe": "fresh:public/cycles.json",
+"ok": true,
+"info": {
+"age_h": 0.3,
+"max_h": 3
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm47": {
+"probe": "workflow:layer-cycle.yml",
+"ok": true,
+"info": {
+"runs": 2,
+"success": 2
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm48": {
+"probe": "workflow:office-feed.yml",
+"ok": true,
+"info": {
+"runs": 5,
+"success": 5
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm50": {
+"probe": "workflow:ops-digest.yml",
+"ok": true,
+"info": {
+"runs": 4,
+"success": 4
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm51": {
+"probe": "json:public/resources.json",
+"ok": true,
+"info": {
+"items": 8
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm52": {
+"probe": "json:public/usage.json",
+"ok": true,
+"info": {
+"items": 9
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm54": {
+"probe": "layer-cycle:L6",
+"ok": true,
+"info": {
+"layer_check": true
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm55": {
+"probe": "url:api.github.com/rate_limit",
+"ok": true,
+"info": {
+"status": 200,
+"ms": 120
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"ly0": {
+"probe": "layer-cycle:L0",
+"ok": true,
+"info": {
+"layer_check": true
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"ly1": {
+"probe": "repo:cubicle",
+"ok": true,
+"info": {
+"pushed_days_ago": 0.0,
+"open_issues": 1,
+"stars": 0
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"ly2": {
+"probe": "workflow:radar.yml",
+"ok": true,
+"info": {
+"runs": 3,
+"success": 3
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"ly3": {
+"probe": "repo:youtube-automation-agent",
+"ok": true,
+"info": {
+"pushed_days_ago": 0.6,
+"open_issues": 0,
+"stars": 0
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"ly4": {
+"probe": "workflow:pages.yml",
+"ok": true,
+"info": {
+"runs": 5,
+"success": 4
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"ly5": {
+"probe": "json:public/org.json",
+"ok": true,
+"info": {
+"items": 156
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"ly6": {
+"probe": "json:public/resources.json",
+"ok": true,
+"info": {
+"items": 8
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"ly7": {
+"probe": "layer-cycle:L7",
+"ok": true,
+"info": {
+"layer_check": true
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"ly8": {
+"probe": "json:public/resources.json",
+"ok": true,
+"info": {
+"items": 5
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"ly9": {
+"probe": "fresh:public/cycles.json",
+"ok": true,
+"info": {
+"age_h": 0.3,
+"max_h": 3
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"el0": {
+"probe": "fresh:public/health.json",
+"ok": true,
+"info": {
+"age_h": 2.0,
+"max_h": 30
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"el7": {
+"probe": "json:public/org.json",
+"ok": true,
+"info": {
+"items": 156
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"el10": {
+"probe": "json:public/radar.json",
+"ok": true,
+"info": {
+"items": 4
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"el24": {
+"probe": "workflow:quality-gate.yml",
+"ok": true,
+"info": {
+"runs": 5,
+"success": 4
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"el25": {
+"probe": "workflow:ci.yml",
+"ok": false,
+"info": {
+"runs": 5,
+"success": 3
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"el26": {
+"probe": "layer-cycle:L5",
+"ok": true,
+"info": {
+"layer_check": true
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"el43": {
+"probe": "workflow:layer-cycle.yml",
+"ok": true,
+"info": {
+"runs": 2,
+"success": 2
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"el44": {
+"probe": "workflow:office-feed.yml",
+"ok": true,
+"info": {
+"runs": 5,
+"success": 5
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"el45": {
+"probe": "workflow:ops-digest.yml",
+"ok": true,
+"info": {
+"runs": 4,
+"success": 4
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"el46": {
+"probe": "url:api.github.com/rate_limit",
+"ok": true,
+"info": {
+"status": 200,
+"ms": 129
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"el47": {
+"probe": "fresh:public/cycles.json",
+"ok": true,
+"info": {
+"age_h": 0.3,
+"max_h": 3
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"lg6": {
+"probe": "json:public/usage.json",
+"ok": true,
+"info": {
+"items": 9
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"tm56": {
+"probe": "layer-cycle:L6",
+"ok": true,
+"info": {
+"layer_check": true
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"op26": {
+"probe": "json:public/resources.json",
+"ok": true,
+"info": {
+"items": 8
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"el48": {
+"probe": "json:public/usage.json",
+"ok": true,
+"info": {
+"items": 9
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"el49": {
+"probe": "layer-cycle:L6",
+"ok": true,
+"info": {
+"layer_check": true
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+},
+"el50": {
+"probe": "json:public/resources.json",
+"ok": true,
+"info": {
+"items": 8
+},
+"at": "2026-11-30T19:18:52.094054+00:00"
+}
+}
+}

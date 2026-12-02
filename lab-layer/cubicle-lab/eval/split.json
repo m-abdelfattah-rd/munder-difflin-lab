@@ -1,0 +1,42 @@
+{
+ "seed": 20261130,
+ "method": "stratified (public/internal), proportional, shuffled with random.Random(seed) over id-sorted lists",
+ "dev": [
+  "el25",
+  "el26",
+  "el27",
+  "el32",
+  "el34",
+  "el38",
+  "el4",
+  "el40",
+  "el43",
+  "el7"
+ ],
+ "test": [
+  "el10",
+  "el11",
+  "el12",
+  "el13",
+  "el14",
+  "el15",
+  "el16",
+  "el22",
+  "el23",
+  "el24",
+  "el28",
+  "el30",
+  "el31",
+  "el37",
+  "el39",
+  "el47",
+  "el5",
+  "el6",
+  "el8",
+  "el9"
+ ],
+ "strata_sizes": {
+  "public": 7,
+  "internal": 23
+ }
+}

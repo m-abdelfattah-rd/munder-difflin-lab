@@ -1,0 +1,109 @@
+{
+ "generated_at": "2026-11-30T21:18:28.515297+00:00",
+ "layers": {
+  "0": {
+   "ok": true,
+   "at": "2026-11-30T21:18:28.515297+00:00",
+   "info": {
+    "Fajr": "05:01",
+    "Dhuhr": "11:44",
+    "Maghrib": "16:55",
+    "health_age_h": 0.2,
+    "ms": 602
+   }
+  },
+  "1": {
+   "ok": true,
+   "at": "2026-11-30T21:18:28.515297+00:00",
+   "info": {
+    "index_eq_command": true,
+    "org": 156,
+    "feed": 156
+   }
+  },
+  "2": {
+   "ok": false,
+   "at": "2026-11-30T21:18:28.515297+00:00",
+   "info": {
+    "age_h": 8.6,
+    "candidates": {
+     "f52_channels": 8,
+     "f53_freelance": 8,
+     "f54_job_applications": 8,
+     "f55_performance": 8
+    }
+   }
+  },
+  "3": {
+   "ok": true,
+   "at": "2026-11-30T21:18:28.515297+00:00",
+   "info": {
+    "public_repos": 8,
+    "forks": [
+     "amagi-clipper",
+     "cubicle",
+     "open-ATS",
+     "popcaps",
+     "resumatch",
+     "youtube-automation-agent"
+    ]
+   }
+  },
+  "4": {
+   "ok": true,
+   "at": "2026-11-30T21:18:28.515297+00:00",
+   "info": {
+    "github_io": [
+     200,
+     136
+    ],
+    "pages_dev_access": [
+     200,
+     686
+    ]
+   }
+  },
+  "5": {
+   "ok": true,
+   "at": "2026-11-30T21:18:28.515297+00:00",
+   "info": {
+    "json_files": 12,
+    "invalid": [],
+    "health_age_h": 0.2
+   }
+  },
+  "6": {
+   "ok": true,
+   "at": "2026-11-30T21:18:28.515297+00:00",
+   "info": {
+    "gemini_status": "ok",
+    "calls_today": 3,
+    "sources": 8
+   }
+  },
+  "7": {
+   "ok": true,
+   "at": "2026-11-30T21:18:28.515297+00:00",
+   "info": {
+    "f53_freelance": 8,
+    "f54_job_applications": 8
+   }
+  },
+  "8": {
+   "ok": true,
+   "at": "2026-11-30T21:18:28.515297+00:00",
+   "info": {
+    "digest_chars": 657,
+    "age_h": 0.7
+   }
+  },
+  "9": {
+   "ok": true,
+   "at": "2026-11-30T21:18:28.515297+00:00",
+   "info": {
+    "recent_runs": 20,
+    "success": 16
+   }
+  }
+ }
+}

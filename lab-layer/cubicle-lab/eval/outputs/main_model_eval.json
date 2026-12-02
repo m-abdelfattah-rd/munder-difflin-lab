@@ -1,0 +1,208 @@
+{
+ "evaluator_model": "models/gemma-4-31b-it",
+ "same_family_as_generator": false,
+ "calls": 10,
+ "parse_failures": 10,
+ "results": [
+  {
+   "blind_id": "x009",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x012",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x049",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x051",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x013",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x068",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x020",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x074",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x061",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x036",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x052",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x028",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x006",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x045",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x007",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x062",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x058",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x069",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x022",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x057",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x015",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x033",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x039",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x002",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x034",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x030",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x073",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x056",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x042",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x023",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x008",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x014",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x065",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x032",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x066",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x021",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x031",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x018",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x037",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x067",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x027",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x025",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x019",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x035",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x071",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x040",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x001",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x038",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x060",
+   "parse_failed": true
+  },
+  {
+   "blind_id": "x024",
+   "parse_failed": true
+  }
+ ]
+}

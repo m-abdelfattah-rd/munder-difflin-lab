@@ -1,0 +1,25 @@
+name: exp-review-compare
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: "install langgraph and crewai (MIT)"
+        run: pip install -q langgraph langchain-google-genai "crewai[google-genai]"
+      - name: "compare reviewers on the same failing drafts, Flash-Lite only, about 40 calls max, drafts only"
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 exp/review_compare.py
+      - name: commit result
+        run: |
+          git config user.name "exp-bot"; git config user.email "exp-bot@users.noreply.github.com"
+          git add public/exp
+          git diff --cached --quiet && echo "no change" || (git commit -m "exp: reviewer comparison" && git pull --rebase -X theirs -q && git push)

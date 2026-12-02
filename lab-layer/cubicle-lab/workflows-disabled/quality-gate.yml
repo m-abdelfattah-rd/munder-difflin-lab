@@ -1,0 +1,45 @@
+name: quality-gate
+on:
+  push:
+    paths:
+      - "public/**"
+      - ".github/workflows/quality-gate.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public/ files
+        run: |
+          python3 - <<'PY'
+          import json, os, re, glob, sys
+          rows, fail = [], 0
+          budgets = {"public/index.html": 40000, "public/command.html": 40000, "public/structure.html": 120000, "public/scene.html": 600000}
+          for path, limit in budgets.items():
+              if not os.path.exists(path):
+                  rows.append("| " + path + " | MISSING | fail |"); fail += 1; continue
+              size = os.path.getsize(path)
+              ok = size <= limit
+              fail += 0 if ok else 1
+              rows.append("| " + path + " | " + str(size) + " / " + str(limit) + " | " + ("ok" if ok else "over budget") + " |")
+          for f in sorted(glob.glob("public/*.json")):
+              try:
+                  json.load(open(f, encoding="utf-8")); rows.append("| " + f + " | valid JSON | ok |")
+              except Exception as e:
+                  rows.append("| " + f + " | invalid JSON | fail |"); fail += 1
+          for f in ["public/index.html", "public/command.html", "public/structure.html"]:
+              if os.path.exists(f):
+                  t = open(f, encoding="utf-8", errors="ignore").read()
+                  for name, pat in [("lang", r"<html[^>]*lang="), ("viewport", r"name=.viewport"), ("title", r"<title>[^<]+</title>")]:
+                      ok = re.search(pat, t) is not None
+                      fail += 0 if ok else 1
+                      rows.append("| " + f + " " + name + " | " + ("present" if ok else "missing") + " | " + ("ok" if ok else "fail") + " |")
+          s = "## quality-gate\n\n| item | value | result |\n|---|---|---|\n" + "\n".join(rows) + "\n\nfailures: " + str(fail) + "\n"
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(s)
+          print(s)
+          sys.exit(1 if fail else 0)
+          PY

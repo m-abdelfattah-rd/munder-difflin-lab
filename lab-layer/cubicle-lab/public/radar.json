@@ -1,0 +1,238 @@
+{
+ "generated_at": "2026-11-30T12:40:03.377939Z",
+ "note": "topic-based public search; names and public stats only; candidates need manual verification",
+ "teams": {
+  "f52_channels": [
+   {
+    "repo": "harry0703/MoneyPrinterTurbo",
+    "stars": 146773,
+    "pushed": "2026-11-30",
+    "license": "MIT",
+    "url": "https://github.com/harry0703/MoneyPrinterTurbo"
+   },
+   {
+    "repo": "jub0t/Concat",
+    "stars": 23512,
+    "pushed": "2026-11-30",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/jub0t/Concat"
+   },
+   {
+    "repo": "zhouxiaoka/autoclip",
+    "stars": 19141,
+    "pushed": "2026-11-30",
+    "license": "MIT",
+    "url": "https://github.com/zhouxiaoka/autoclip"
+   },
+   {
+    "repo": "mutonby/openshorts",
+    "stars": 10097,
+    "pushed": "2026-11-27",
+    "license": "MIT",
+    "url": "https://github.com/mutonby/openshorts"
+   },
+   {
+    "repo": "kaomei/stickman-video-director",
+    "stars": 9229,
+    "pushed": "2026-11-30",
+    "license": "MIT",
+    "url": "https://github.com/kaomei/stickman-video-director"
+   },
+   {
+    "repo": "Anil-matcha/AI-Youtube-Shorts-Generator",
+    "stars": 6644,
+    "pushed": "2026-11-30",
+    "license": "MIT",
+    "url": "https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator"
+   },
+   {
+    "repo": "darkzOGx/youtube-automation-agent",
+    "stars": 5453,
+    "pushed": "2026-11-29",
+    "license": "MIT",
+    "url": "https://github.com/darkzOGx/youtube-automation-agent"
+   },
+   {
+    "repo": "gijsdev/ublock-hide-yt-shorts",
+    "stars": 2540,
+    "pushed": "2026-04-29",
+    "license": "MIT",
+    "url": "https://github.com/gijsdev/ublock-hide-yt-shorts"
+   }
+  ],
+  "f53_freelance": [
+   {
+    "repo": "FB208/OpenBidKit_Yibiao",
+    "stars": 3405,
+    "pushed": "2026-11-29",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/FB208/OpenBidKit_Yibiao"
+   },
+   {
+    "repo": "Gsync/jobsync",
+    "stars": 1566,
+    "pushed": "2026-11-30",
+    "license": "MIT",
+    "url": "https://github.com/Gsync/jobsync"
+   },
+   {
+    "repo": "district0x/ethlance",
+    "stars": 715,
+    "pushed": "2026-10-26",
+    "license": "GPL-3.0",
+    "url": "https://github.com/district0x/ethlance"
+   },
+   {
+    "repo": "is-a-good-dev/register",
+    "stars": 648,
+    "pushed": "2026-11-13",
+    "license": "GPL-3.0",
+    "url": "https://github.com/is-a-good-dev/register"
+   },
+   {
+    "repo": "ertugrulakben/cashclaw",
+    "stars": 310,
+    "pushed": "2026-10-06",
+    "license": "MIT",
+    "url": "https://github.com/ertugrulakben/cashclaw"
+   },
+   {
+    "repo": "Anshul439/job-auto-apply",
+    "stars": 283,
+    "pushed": "2026-10-15",
+    "license": null,
+    "url": "https://github.com/Anshul439/job-auto-apply"
+   },
+   {
+    "repo": "cloudycotton/whiz",
+    "stars": 275,
+    "pushed": "2026-06-14",
+    "license": "MIT",
+    "url": "https://github.com/cloudycotton/whiz"
+   },
+   {
+    "repo": "neeilya/upwork-toolkit",
+    "stars": 205,
+    "pushed": "2026-10-21",
+    "license": "GPL-3.0",
+    "url": "https://github.com/neeilya/upwork-toolkit"
+   }
+  ],
+  "f54_job_applications": [
+   {
+    "repo": "career-ops-hq/career-ops",
+    "stars": 85652,
+    "pushed": "2026-11-30",
+    "license": "MIT",
+    "url": "https://github.com/career-ops-hq/career-ops"
+   },
+   {
+    "repo": "ai-job-search-dev/ai-job-search",
+    "stars": 73996,
+    "pushed": "2026-11-30",
+    "license": "MIT",
+    "url": "https://github.com/ai-job-search-dev/ai-job-search"
+   },
+   {
+    "repo": "feder-cr/Jobs_Applier_AI_Agent",
+    "stars": 32688,
+    "pushed": "2026-11-24",
+    "license": "MIT",
+    "url": "https://github.com/feder-cr/Jobs_Applier_AI_Agent"
+   },
+   {
+    "repo": "srbhr/Resume-Matcher",
+    "stars": 29458,
+    "pushed": "2026-11-27",
+    "license": "Apache-2.0",
+    "url": "https://github.com/srbhr/Resume-Matcher"
+   },
+   {
+    "repo": "loks666/get_jobs",
+    "stars": 9957,
+    "pushed": "2026-11-12",
+    "license": "NOASSERTION",
+    "url": "https://github.com/loks666/get_jobs"
+   },
+   {
+    "repo": "vanshb03/Summer2027-Internships",
+    "stars": 9198,
+    "pushed": "2026-11-30",
+    "license": "MIT",
+    "url": "https://github.com/vanshb03/Summer2027-Internships"
+   },
+   {
+    "repo": "AienTech/dossier",
+    "stars": 5567,
+    "pushed": "2026-11-23",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/AienTech/dossier"
+   },
+   {
+    "repo": "zapplyjobs/Internships-2027",
+    "stars": 5322,
+    "pushed": "2026-11-30",
+    "license": "NOASSERTION",
+    "url": "https://github.com/zapplyjobs/Internships-2027"
+   }
+  ],
+  "f55_performance": [
+   {
+    "repo": "angular/angular",
+    "stars": 101618,
+    "pushed": "2026-11-25",
+    "license": "MIT",
+    "url": "https://github.com/angular/angular"
+   },
+   {
+    "repo": "nektos/act",
+    "stars": 72834,
+    "pushed": "2026-11-27",
+    "license": "MIT",
+    "url": "https://github.com/nektos/act"
+   },
+   {
+    "repo": "webpack/webpack",
+    "stars": 66021,
+    "pushed": "2026-11-30",
+    "license": "MIT",
+    "url": "https://github.com/webpack/webpack"
+   },
+   {
+    "repo": "go-gitea/gitea",
+    "stars": 59377,
+    "pushed": "2026-11-30",
+    "license": "MIT",
+    "url": "https://github.com/go-gitea/gitea"
+   },
+   {
+    "repo": "fastapi/full-stack-fastapi-template",
+    "stars": 46370,
+    "pushed": "2026-11-26",
+    "license": "MIT",
+    "url": "https://github.com/fastapi/full-stack-fastapi-template"
+   },
+   {
+    "repo": "sharkdp/hyperfine",
+    "stars": 29411,
+    "pushed": "2026-11-01",
+    "license": "Apache-2.0",
+    "url": "https://github.com/sharkdp/hyperfine"
+   },
+   {
+    "repo": "apache/skywalking",
+    "stars": 25036,
+    "pushed": "2026-11-27",
+    "license": "Apache-2.0",
+    "url": "https://github.com/apache/skywalking"
+   },
+   {
+    "repo": "goreleaser/goreleaser",
+    "stars": 16166,
+    "pushed": "2026-11-30",
+    "license": "MIT",
+    "url": "https://github.com/goreleaser/goreleaser"
+   }
+  ]
+ }
+}
