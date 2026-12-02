@@ -1,0 +1,65 @@
+export type HookClass = 'needsHuman' | 'idle' | null;
+
+const CLAUDE_BLOCKING_NOTIFICATION_TYPES: ReadonlySet<string> = new Set([
+  'permission_prompt',
+  'elicitation_dialog',
+  'elicitation_url_dialog',
+  'agent_needs_input'
+]);
+
+const CLAUDE_IDLE_NOTIFICATION_TYPES: ReadonlySet<string> = new Set([
+  'idle_prompt'
+]);
+
+const HITL_MESSAGE_MARKERS: readonly string[] = [
+  'permission',
+  'approve',
+  'confirm',
+  'needs your'
+];
+
+function normalizeString(value: unknown): string {
+  return typeof value === 'string' ? value.trim().toLowerCase() : '';
+}
+
+/** Classify Notification hooks consistently across main and renderer.
+ *  Known Claude notification types are authoritative. Legacy and unknown
+ *  types fall back to message markers, where a HITL signal wins over generic
+ *  idle wording. Untrusted runtime field shapes safely normalize to empty. */
+export function classifyHook(
+  event: unknown,
+  message?: unknown,
+  notificationType?: unknown
+): HookClass {
+  if (event !== 'Notification') return null;
+
+  const type = normalizeString(notificationType);
+  if (CLAUDE_BLOCKING_NOTIFICATION_TYPES.has(type)) return 'needsHuman';
+  if (CLAUDE_IDLE_NOTIFICATION_TYPES.has(type)) return 'idle';
+
+  const msg = normalizeString(message);
+  return HITL_MESSAGE_MARKERS.some((marker) => msg.includes(marker))
+    ? 'needsHuman'
+    : 'idle';
+}
+
+/** Whether a Notification is the "done, waiting for you" idle prompt that
+ *  earns a desktop toast. Not every non-HITL notification qualifies: an
+ *  auth_success or an empty message classifies as idle but is no reason to
+ *  ping the person. A known Claude type decides; without one, the idle
+ *  wording counts only when the message is not a HITL prompt, which surfaces
+ *  natively in the agent's own session instead. */
+export function isIdleWaitNotification(
+  event: unknown,
+  message?: unknown,
+  notificationType?: unknown
+): boolean {
+  if (event !== 'Notification') return false;
+
+  const type = normalizeString(notificationType);
+  if (CLAUDE_IDLE_NOTIFICATION_TYPES.has(type)) return true;
+  if (CLAUDE_BLOCKING_NOTIFICATION_TYPES.has(type)) return false;
+
+  return classifyHook(event, message, type) === 'idle'
+    && normalizeString(message).includes('waiting for your input');
+}
