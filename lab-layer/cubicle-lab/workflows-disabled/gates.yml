@@ -1,0 +1,20 @@
+name: gates
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: "quality gates v6.26, rules only, zero model calls"
+        run: python3 exp/gates.py
+      - name: commit
+        run: |
+          git config user.name "gates-bot"; git config user.email "gates-bot@users.noreply.github.com"
+          git add public/work-reviewed/gates.json
+          git diff --cached --quiet && echo "no change" || (git commit -m "gates: results" && (for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep $((i*5)); done))

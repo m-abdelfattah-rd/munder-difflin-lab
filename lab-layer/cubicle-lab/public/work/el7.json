@@ -1,0 +1,10 @@
+{
+ "id": "el7",
+ "code": "E8",
+ "name": "قائد الرسائل ثنائية اللغة",
+ "task": "اكتب رسالة أساسية واحدة عن أداة من القائمة بالعربية ثم بالإنجليزية، سطران لكل لغة.",
+ "model": "models/gemini-3.5-flash-lite",
+ "at": "2026-11-30T20:20:44.527095+00:00",
+ "status": "ok",
+ "draft": "أداة harry0703/MoneyPrinterTurbo تحت f52_channels حصلت على 146773 نجمة.\nهذه أداة مميزة تساعدنا في العمل بفعالية كبيرة.\n\nThe tool harry0703/MoneyPrinterTurbo under f52_channels got 146773 stars.\nThis is a prominent tool that helps us work with great efficiency.\n\nعيب: هذه الإجابة تقتصر على أداة واحدة فقط من القائمة الموجودة في البيانات."
+}

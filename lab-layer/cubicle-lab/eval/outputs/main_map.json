@@ -1,0 +1,379 @@
+{
+ "items": [
+  {
+   "blind_id": "x001",
+   "origin": "arm_A",
+   "eid": "el23"
+  },
+  {
+   "blind_id": "x002",
+   "origin": "arm_B",
+   "eid": "el47"
+  },
+  {
+   "blind_id": "x003",
+   "origin": "baseline",
+   "eid": "el15"
+  },
+  {
+   "blind_id": "x004",
+   "origin": "arm_B",
+   "eid": "el30"
+  },
+  {
+   "blind_id": "x005",
+   "origin": "arm_B",
+   "eid": "el8"
+  },
+  {
+   "blind_id": "x006",
+   "origin": "baseline",
+   "eid": "el24"
+  },
+  {
+   "blind_id": "x007",
+   "origin": "arm_B",
+   "eid": "el28"
+  },
+  {
+   "blind_id": "x008",
+   "origin": "baseline",
+   "eid": "el16"
+  },
+  {
+   "blind_id": "x009",
+   "origin": "baseline",
+   "eid": "el13"
+  },
+  {
+   "blind_id": "x010",
+   "origin": "arm_A",
+   "eid": "el12"
+  },
+  {
+   "blind_id": "x011",
+   "origin": "baseline",
+   "eid": "el47"
+  },
+  {
+   "blind_id": "x012",
+   "origin": "arm_A",
+   "eid": "el30"
+  },
+  {
+   "blind_id": "x013",
+   "origin": "arm_B",
+   "eid": "el13"
+  },
+  {
+   "blind_id": "x014",
+   "origin": "arm_B",
+   "eid": "el39"
+  },
+  {
+   "blind_id": "x015",
+   "origin": "baseline",
+   "eid": "el5"
+  },
+  {
+   "blind_id": "x016",
+   "origin": "arm_A",
+   "eid": "el16"
+  },
+  {
+   "blind_id": "x017",
+   "origin": "arm_A",
+   "eid": "el22"
+  },
+  {
+   "blind_id": "x018",
+   "origin": "arm_A",
+   "eid": "el24"
+  },
+  {
+   "blind_id": "x019",
+   "origin": "arm_A",
+   "eid": "el47"
+  },
+  {
+   "blind_id": "x020",
+   "origin": "arm_B",
+   "eid": "el16"
+  },
+  {
+   "blind_id": "x021",
+   "origin": "baseline",
+   "eid": "el9"
+  },
+  {
+   "blind_id": "x022",
+   "origin": "arm_A",
+   "eid": "el10"
+  },
+  {
+   "blind_id": "x023",
+   "origin": "control:defect:wrong_question",
+   "eid": "el14"
+  },
+  {
+   "blind_id": "x024",
+   "origin": "control:defect:praise_claim",
+   "eid": "el6"
+  },
+  {
+   "blind_id": "x025",
+   "origin": "arm_B",
+   "eid": "el31"
+  },
+  {
+   "blind_id": "x026",
+   "origin": "baseline",
+   "eid": "el31"
+  },
+  {
+   "blind_id": "x027",
+   "origin": "baseline",
+   "eid": "el12"
+  },
+  {
+   "blind_id": "x028",
+   "origin": "arm_A",
+   "eid": "el37"
+  },
+  {
+   "blind_id": "x029",
+   "origin": "baseline",
+   "eid": "el14"
+  },
+  {
+   "blind_id": "x030",
+   "origin": "arm_B",
+   "eid": "el11"
+  },
+  {
+   "blind_id": "x031",
+   "origin": "control:defect:wrong_question",
+   "eid": "el10"
+  },
+  {
+   "blind_id": "x032",
+   "origin": "baseline",
+   "eid": "el39"
+  },
+  {
+   "blind_id": "x033",
+   "origin": "arm_A",
+   "eid": "el28"
+  },
+  {
+   "blind_id": "x034",
+   "origin": "arm_B",
+   "eid": "el24"
+  },
+  {
+   "blind_id": "x035",
+   "origin": "baseline",
+   "eid": "el23"
+  },
+  {
+   "blind_id": "x036",
+   "origin": "baseline",
+   "eid": "el6"
+  },
+  {
+   "blind_id": "x037",
+   "origin": "arm_A",
+   "eid": "el31"
+  },
+  {
+   "blind_id": "x038",
+   "origin": "arm_A",
+   "eid": "el9"
+  },
+  {
+   "blind_id": "x039",
+   "origin": "baseline",
+   "eid": "el11"
+  },
+  {
+   "blind_id": "x040",
+   "origin": "arm_B",
+   "eid": "el6"
+  },
+  {
+   "blind_id": "x041",
+   "origin": "arm_B",
+   "eid": "el37"
+  },
+  {
+   "blind_id": "x042",
+   "origin": "arm_B",
+   "eid": "el15"
+  },
+  {
+   "blind_id": "x043",
+   "origin": "arm_B",
+   "eid": "el10"
+  },
+  {
+   "blind_id": "x044",
+   "origin": "control:good_candidate:unedited",
+   "eid": "el13"
+  },
+  {
+   "blind_id": "x045",
+   "origin": "control:defect:invented_number",
+   "eid": "el11"
+  },
+  {
+   "blind_id": "x046",
+   "origin": "control:defect:wrong_license",
+   "eid": "el22"
+  },
+  {
+   "blind_id": "x047",
+   "origin": "arm_B",
+   "eid": "el9"
+  },
+  {
+   "blind_id": "x048",
+   "origin": "control:defect:typo",
+   "eid": "el24"
+  },
+  {
+   "blind_id": "x049",
+   "origin": "arm_B",
+   "eid": "el23"
+  },
+  {
+   "blind_id": "x050",
+   "origin": "arm_B",
+   "eid": "el14"
+  },
+  {
+   "blind_id": "x051",
+   "origin": "arm_A",
+   "eid": "el15"
+  },
+  {
+   "blind_id": "x052",
+   "origin": "arm_A",
+   "eid": "el39"
+  },
+  {
+   "blind_id": "x053",
+   "origin": "arm_B",
+   "eid": "el22"
+  },
+  {
+   "blind_id": "x054",
+   "origin": "control:defect:repo_not_in_radar",
+   "eid": "el9"
+  },
+  {
+   "blind_id": "x055",
+   "origin": "arm_B",
+   "eid": "el5"
+  },
+  {
+   "blind_id": "x056",
+   "origin": "control:good_candidate:unedited",
+   "eid": "el12"
+  },
+  {
+   "blind_id": "x057",
+   "origin": "baseline",
+   "eid": "el10"
+  },
+  {
+   "blind_id": "x058",
+   "origin": "control:good_candidate:unedited",
+   "eid": "el28"
+  },
+  {
+   "blind_id": "x059",
+   "origin": "arm_A",
+   "eid": "el13"
+  },
+  {
+   "blind_id": "x060",
+   "origin": "baseline",
+   "eid": "el28"
+  },
+  {
+   "blind_id": "x061",
+   "origin": "control:defect:invented_number",
+   "eid": "el5"
+  },
+  {
+   "blind_id": "x062",
+   "origin": "arm_A",
+   "eid": "el5"
+  },
+  {
+   "blind_id": "x063",
+   "origin": "arm_A",
+   "eid": "el14"
+  },
+  {
+   "blind_id": "x064",
+   "origin": "baseline",
+   "eid": "el37"
+  },
+  {
+   "blind_id": "x065",
+   "origin": "arm_A",
+   "eid": "el6"
+  },
+  {
+   "blind_id": "x066",
+   "origin": "control:good_candidate:unedited",
+   "eid": "el31"
+  },
+  {
+   "blind_id": "x067",
+   "origin": "baseline",
+   "eid": "el8"
+  },
+  {
+   "blind_id": "x068",
+   "origin": "control:defect:repo_not_in_radar",
+   "eid": "el30"
+  },
+  {
+   "blind_id": "x069",
+   "origin": "control:defect:praise_claim",
+   "eid": "el39"
+  },
+  {
+   "blind_id": "x070",
+   "origin": "arm_A",
+   "eid": "el11"
+  },
+  {
+   "blind_id": "x071",
+   "origin": "control:good_candidate:unedited",
+   "eid": "el23"
+  },
+  {
+   "blind_id": "x072",
+   "origin": "baseline",
+   "eid": "el22"
+  },
+  {
+   "blind_id": "x073",
+   "origin": "arm_B",
+   "eid": "el12"
+  },
+  {
+   "blind_id": "x074",
+   "origin": "baseline",
+   "eid": "el30"
+  },
+  {
+   "blind_id": "x075",
+   "origin": "arm_A",
+   "eid": "el8"
+  }
+ ]
+}

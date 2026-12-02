@@ -1,0 +1,97 @@
+name: element-cycle
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: element-cycle
+  cancel-in-progress: false
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: per-element keyless probes (class A, no keys, no sends)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, time, datetime, urllib.request, subprocess
+          now = datetime.datetime.now(datetime.timezone.utc)
+          M = json.load(open("public/elements-map.json"))["elements"]
+          def get(url):
+              t0 = time.time()
+              r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "element-cycle"}), timeout=20)
+              b = r.read()
+              return r.status, round((time.time() - t0) * 1000), b
+          def gh(path):
+              return json.loads(subprocess.run(["gh", "api", path], capture_output=True, text=True, timeout=40).stdout)
+          def age_h(f, key="generated_at"):
+              t = json.load(open(f))[key]
+              return (now - datetime.datetime.fromisoformat(t.replace("Z", "+00:00"))).total_seconds() / 3600
+          R = "m-abdelfattah-rd/"
+          def fresh(f, max_h):
+              def p():
+                  a = age_h(f); return a < max_h, {"age_h": round(a, 1), "max_h": max_h}
+              return ("fresh:" + f, p)
+          def js(f, key):
+              def p():
+                  d = json.load(open(f)); v = d[key] if key else d
+                  return len(v) > 0, {"items": len(v)}
+              return ("json:" + f, p)
+          def url(u):
+              def p():
+                  s, ms, _ = get(u); return s == 200, {"status": s, "ms": ms}
+              return ("url:" + u.split("//")[1][:40], p)
+          def repo(n):
+              def p():
+                  d = gh("repos/" + R + n)
+                  a = (now - datetime.datetime.fromisoformat(d["pushed_at"].replace("Z", "+00:00"))).total_seconds() / 86400
+                  return d.get("archived") is False, {"pushed_days_ago": round(a, 1), "open_issues": d["open_issues_count"], "stars": d["stargazers_count"]}
+              return ("repo:" + n, p)
+          def wf(n):
+              def p():
+                  r = gh("repos/" + R + "cubicle/actions/workflows/" + n + "/runs?per_page=5&status=completed")["workflow_runs"]
+                  ok = sum(1 for x in r if x["conclusion"] == "success")
+                  return len(r) > 0 and ok >= max(1, len(r) - 1), {"runs": len(r), "success": ok}
+              return ("workflow:" + n, p)
+          def cyc(l):
+              def p():
+                  c = json.load(open("public/cycles.json"))["layers"][str(l)]
+                  return c["ok"], {"layer_check": c["ok"]}
+              return ("layer-cycle:L%d" % l, p)
+          POOL = {
+           0: [fresh("public/health.json", 30), url("https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5"), cyc(0)],
+           1: [js("public/org.json", "agents"), js("public/agents.json", "agents"), repo("cubicle")],
+           2: [fresh("public/radar.json", 30), repo("open-ATS"), wf("radar.yml"), js("public/radar.json", "teams")],
+           3: [repo("resumatch"), repo("amagi-clipper"), repo("popcaps"), repo("youtube-automation-agent"), js("public/workflows.json", "layers")],
+           4: [url("https://m-abdelfattah-rd.github.io/cubicle/"), url("https://m-abdelfattah-rd.github.io/cubicle/structure.html"), wf("pages.yml"), fresh("public/cycles.json", 3)],
+           5: [js("public/org.json", "agents"), wf("quality-gate.yml"), wf("ci.yml"), cyc(5)],
+           6: [js("public/resources.json", "sources"), fresh("public/usage.json", 30) if False else js("public/usage.json", "gemini"), cyc(6)],
+           7: [repo("open-ATS"), url("https://api.github.com/rate_limit"), cyc(7)],
+           8: [fresh("public/digest.json", 30), js("public/resources.json", "routing"), cyc(8)],
+           9: [wf("layer-cycle.yml"), wf("office-feed.yml"), wf("ops-digest.yml"), url("https://api.github.com/rate_limit"), fresh("public/cycles.json", 3)],
+          }
+          out = {}
+          for e in M:
+              pool = POOL[e["layer"]]
+              name, fn = pool[e["k"] % len(pool)]
+              try:
+                  ok, info = fn()
+              except Exception as ex:
+                  ok, info = False, {"error": type(ex).__name__}
+              out[e["id"]] = {"probe": name, "ok": bool(ok), "info": info, "at": now.isoformat()}
+          json.dump({"generated_at": now.isoformat(), "note": "keyless measurement of public data; not the agent's own creative work", "elements": out}, open("public/elements.json", "w"), ensure_ascii=False, indent=0)
+          print(sum(1 for v in out.values() if v["ok"]), "/", len(out), "ok")
+          PY
+      - name: commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "element-cycle-bot"
+          git config user.email "element-cycle-bot@users.noreply.github.com"
+          git add public/elements.json
+          git diff --cached --quiet && echo "no change" || (git commit -m "element-cycle: per-element results" && git pull --rebase -q && git push)

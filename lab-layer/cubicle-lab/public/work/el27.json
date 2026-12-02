@@ -1,0 +1,10 @@
+{
+ "id": "el27",
+ "code": "E28",
+ "name": "مخطط الموارد",
+ "task": "اقترح كيف نوزّع 10 استدعاءات Gemini يومياً على مهام مفيدة، علماً أن الحد المجاني 500 يومياً.",
+ "model": "models/gemini-3.5-flash-lite",
+ "at": "2026-11-30T20:20:44.527095+00:00",
+ "status": "ok",
+ "draft": "بصفتي مخطط الموارد، أقترح توزيع 10 استدعاءات Gemini يومياً على المهام المذكورة في البيانات بناءً على مجالاتها كالتالي:\n\n1. **مجال قنوات الفيديو (f52_channels):** 3 استدعاءات للمساعدة في مهام الفيديوهات عبر المشاريع مثل MoneyPrinterTurbo وConcat وautoclip وopenshorts.\n2. **مجال العمل الحر (f53_freelance):** استدعاء واحد للمهام المتعلقة بـ OpenBidKit_Yibiao وjobsync وethlance وregister.\n3. **مجال طلبات العمل (f54_job_applications):** 3 استدعاءات لدعم مهام التوظيف والسير الذاتية في career-ops وai-job-search وJobs_Applier_AI_Agent وResume-Matcher.\n4. **مجال الأداء (f55_performance):** 3 استدعاءات للمهام التقنية وأداء النظام في angular وact وwebpack وgitea.\n\nعيب: تم توزيع 10 استدعاءات فقط من أصل الحد المجاني البالغ 500 استدعاء يومياً."
+}

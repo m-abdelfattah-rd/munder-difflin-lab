@@ -1,0 +1,37 @@
+{
+  "staleness_days": 30,
+  "check_links": false,
+  "feeds": [
+    {"name": "remoteok", "format": "remoteok", "url": "https://remoteok.com/api"},
+    {"name": "remotive-security", "format": "remotive", "url": "https://remotive.com/api/remote-jobs?search=security"},
+    {"name": "arbeitnow", "format": "arbeitnow", "url": "https://www.arbeitnow.com/api/job-board-api"},
+    {"name": "weworkremotely", "format": "rss", "url": "https://weworkremotely.com/remote-jobs.rss"}
+  ],
+  "include_keywords": [
+    "cybersecurity", "cyber security", "information security", "infosec",
+    "security engineer", "security analyst", "security consultant", "security architect",
+    "penetration", "pentest", "offensive security", "red team",
+    "grc", "governance risk", "it audit", "it auditor", "compliance",
+    "vulnerability", "appsec", "application security", "iso 27001", "risk management",
+    "soc analyst", "soc engineer", "security operations", "incident response",
+    "امن سيبراني", "أمن سيبراني", "امن المعلومات", "أمن المعلومات"
+  ],
+  "exclude_keywords": [
+    "trainer", "instructor", "training specialist", "مدرب", "تدريب مهني",
+    "sales engineer", "account manager", "marketing"
+  ],
+  "rank_down_keywords": [
+    "soc analyst", "soc l1", "soc tier", "security operations center",
+    "soc -", "(soc)"
+  ],
+  "location_priorities": {
+    "gulf": ["uae", "united arab emirates", "dubai", "abu dhabi", "ابوظبي", "دبي",
+             "saudi", "riyadh", "jeddah", "السعودية", "الرياض", "qatar", "doha", "قطر",
+             "kuwait", "الكويت", "oman", "muscat", "عمان", "bahrain", "manama", "البحرين"],
+    "germany": ["germany", "berlin", "munich", "hamburg", "frankfurt", "ausbildung", "المانيا"],
+    "english_abroad": ["usa", "united states", "uk", "united kingdom", "london",
+                       "australia", "canada", "ireland"],
+    "egypt": ["egypt", "cairo", "giza", "alexandria", "مصر", "القاهرة", "الجيزة"],
+    "remote": ["remote", "anywhere", "work from home", "عن بعد", "عن بُعد"]
+  }
+}

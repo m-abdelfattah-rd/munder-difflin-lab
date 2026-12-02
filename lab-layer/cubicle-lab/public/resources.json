@@ -1,0 +1,292 @@
+{
+ "updated": "2026-11-30",
+ "note": "names, quotas and statuses only. no keys, ever.",
+ "sources": [
+  {
+   "id": "gemini",
+   "name": "Google AI Studio (Gemini)",
+   "status": "active",
+   "quota": "حصة مجانية لكل موديل لكل project (RPM/TPM/RPD)، RPD بتتصفر نص الليل بتوقيت المحيط الهادي. الأرقام الدقيقة في لوحة AI Studio، مش منشورة في صفحة التوثيق",
+   "daily": null,
+   "used": null,
+   "budget": "60% من حد الموديل في اللوحة (لسه مش مقروء)",
+   "best_for": "تلخيص عربي طويل، كتابة الـ digest، تصنيف بسياق كبير",
+   "flags": [
+    "الحد الفعلي غير مؤكد لحد ما يتقري من اللوحة"
+   ],
+   "url": "https://ai.google.dev/gemini-api/docs/rate-limits"
+  },
+  {
+   "id": "groq",
+   "name": "Groq",
+   "status": "active",
+   "quota": "gpt-oss-120b / gpt-oss-20b: 30 RPM، 1000 RPD، 8K TPM، 200K TPD (جدول التوثيق الأساسي)",
+   "daily": 1000,
+   "used": null,
+   "budget": "600 طلب/يوم، و120K توكن/يوم",
+   "best_for": "فرز الرادار السريع، تصنيف قصير، مهام كتيرة بنص صغير",
+   "flags": [
+    "حد 8K TPM صغير: لا تبعت قوائم كبيرة في طلب واحد"
+   ],
+   "url": "https://console.groq.com/docs/rate-limits"
+  },
+  {
+   "id": "cfai",
+   "name": "Cloudflare Workers AI",
+   "status": "active",
+   "quota": "10,000 Neurons/يوم مجاناً، بتتصفر 00:00 UTC. بعض الموديلات تتطلب دفع (kimi, glm, deepseek-v4...) فممنوعة",
+   "daily": 10000,
+   "used": null,
+   "budget": "6,000 Neuron/يوم، موديلات غير المدفوعة فقط",
+   "best_for": "تصنيف وتضمينات وملخصات قصيرة جوه Cloudflare",
+   "flags": [
+    "لو فاتت 10K الطلب يفشل (مش بيتحاسب)، بس لازم ما نفعّلش Workers Paid"
+   ],
+   "url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+  },
+  {
+   "id": "openrouter",
+   "name": "OpenRouter (موديلات :free)",
+   "status": "active",
+   "quota": "20 طلب/دقيقة و50 طلب/يوم لحد ما يتشحن 10$ (ممنوع)",
+   "daily": 50,
+   "used": null,
+   "budget": "30 طلب/يوم، بديل بس",
+   "best_for": "بديل لما مصدر تاني يقف، تجربة موديلات مختلفة",
+   "flags": [
+    "حساب جديد آخر 50/يوم بس",
+    "مفاتيح أو حسابات زيادة لا ترفع الحد (حدودهم عالمية)"
+   ],
+   "url": "https://openrouter.ai/docs/api-reference/limits"
+  },
+  {
+   "id": "cohere",
+   "name": "Cohere (Trial)",
+   "status": "active",
+   "quota": "1000 طلب/شهر، 20 طلب/دقيقة. للتجربة فقط مش للإنتاج",
+   "daily": 33,
+   "used": null,
+   "budget": "20 طلب/يوم (600/شهر) ونسيب احتياطي",
+   "best_for": "rerank وتضمينات لقوائم الرادار، مش للمهام اليومية",
+   "flags": [
+    "حد شهري مش يومي: لو اتحرق أول الشهر يقف باقي الشهر",
+    "شروط الـ trial: مش للاستخدام التجاري"
+   ],
+   "url": "https://docs.cohere.com/docs/rate-limits"
+  },
+  {
+   "id": "ghmodels",
+   "name": "GitHub Models",
+   "status": "retired",
+   "quota": "اتوقف رسمياً 30 يوليو 2026 (playground وAPI وBYOK)",
+   "daily": 0,
+   "used": null,
+   "budget": "0",
+   "best_for": "غير متاح",
+   "flags": [
+    "حسب docs.github.com الخدمة اتوقفت 30 يوليو 2026: التوكن المتعمل مالوش استخدام، وأي حد \"غير مؤكد\" فعلياً غير موجود"
+   ],
+   "url": "https://docs.github.com/en/github-models"
+  },
+  {
+   "id": "cerebras",
+   "name": "Cerebras",
+   "status": "blocked",
+   "quota": "محجوب: بيطلب كارت",
+   "daily": 0,
+   "used": null,
+   "budget": "0",
+   "best_for": "-",
+   "flags": [
+    "ممنوع بدون كارت"
+   ],
+   "url": ""
+  },
+  {
+   "id": "nvidia",
+   "name": "NVIDIA (build.nvidia.com)",
+   "status": "blocked",
+   "quota": "محجوب: إيميل التحقق ما وصلش",
+   "daily": null,
+   "used": null,
+   "budget": "-",
+   "best_for": "-",
+   "flags": [
+    "مستني تحقق: لا شيء يتبنى عليه"
+   ],
+   "url": ""
+  }
+ ],
+ "routing": [
+  {
+   "task": "فرز مرشحي الرادار (أسبوعي، ~32 ريبو)",
+   "primary": "Groq gpt-oss-20b",
+   "fallback": "Workers AI",
+   "volume": "4 طلبات/أسبوع"
+  },
+  {
+   "task": "كتابة digest 22:30 بالعربي",
+   "primary": "Gemini (موديل flash)",
+   "fallback": "Groq gpt-oss-120b",
+   "volume": "1-2 طلب/يوم"
+  },
+  {
+   "task": "تصنيف عناصر/رسائل قصيرة",
+   "primary": "Workers AI (غير المدفوع)",
+   "fallback": "Groq",
+   "volume": "حد أقصى 40 طلب/يوم"
+  },
+  {
+   "task": "rerank لقوائم الرادار",
+   "primary": "Cohere",
+   "fallback": "Gemini",
+   "volume": "≤20/يوم، 600/شهر"
+  },
+  {
+   "task": "أي مهمة لو المصدر الأساسي رجّع 429",
+   "primary": "OpenRouter :free",
+   "fallback": "تأجيل للدورة الجاية",
+   "volume": "≤30/يوم"
+  }
+ ],
+ "rules": [
+  "كل مصدر يبدأ من 60% من حده كحد أقصى",
+  "لو 429 ننقل للبديل مرة واحدة، لو فشل نأجّل (بدون retry حلقي)",
+  "لا مفتاح في الريبو ولا الـ logs: Secrets بس، وبموافقتك على كل واحد",
+  "لا كارت ولا ترقية خطة"
+ ],
+ "portfolio": [
+  {
+   "name": "layers-ops",
+   "layer": "ل2 مدقق الامتثال والحوكمة",
+   "schedule": "كل ساعة (17)",
+   "purpose": "يبني health.json: الطبقات والروابط",
+   "ai_step": "لا شيء حالياً",
+   "status": "running",
+   "flags": []
+  },
+  {
+   "name": "office-feed",
+   "layer": "ل1 منسق العمليات اليومية",
+   "schedule": "كل 15 دقيقة",
+   "purpose": "يحدّث agents.json للمشهد الحي",
+   "ai_step": "لا شيء",
+   "status": "running",
+   "flags": [
+    "96 تشغيل/يوم: ساعي كفاية؟ (الريبو عام فمفيش تكلفة دقائق)"
+   ]
+  },
+  {
+   "name": "pages",
+   "layer": "ت وحدات التنسيق",
+   "schedule": "عند الـ push + استدعاء صريح",
+   "purpose": "نشر github.io/cubicle",
+   "ai_step": "لا شيء",
+   "status": "running",
+   "flags": []
+  },
+  {
+   "name": "quality-gate",
+   "layer": "ل2 مدقق الامتثال",
+   "schedule": "عند push على public/**",
+   "purpose": "فحص جودة الصفحات",
+   "ai_step": "لا شيء",
+   "status": "running",
+   "flags": []
+  },
+  {
+   "name": "ci",
+   "layer": "ل2 مدقق الامتثال",
+   "schedule": "عند push",
+   "purpose": "فحص ملفات public/ وصحة JSON",
+   "ai_step": "لا شيء",
+   "status": "running",
+   "flags": []
+  },
+  {
+   "name": "radar",
+   "layer": "ف52-ف55 فرق البحث",
+   "schedule": "أسبوعي (الإثنين 06:23 UTC)",
+   "purpose": "مرشحو أدوات من GitHub بالتوبيكس",
+   "ai_step": "فرز المرشحين (Groq) ثم rerank (Cohere)",
+   "status": "running",
+   "flags": [
+    "f55 لسه واسع",
+    "الفرز بالـ AI مخطط، مش مربوط"
+   ]
+  },
+  {
+   "name": "ops-digest",
+   "layer": "ل6 البحث والتطوير",
+   "schedule": "يومي قبل 22:30",
+   "purpose": "ملخص اليوم من health/radar/runs",
+   "ai_step": "كتابة الملخص (Gemini)",
+   "status": "planned",
+   "flags": [
+    "محتاج مفتاح Gemini في Secrets: بموافقتك"
+   ]
+  },
+  {
+   "name": "perf-bench",
+   "layer": "ف55 فريق الأداء",
+   "schedule": "أسبوعي",
+   "purpose": "FPS وoverflow للصفحات في health.json",
+   "ai_step": "لا شيء",
+   "status": "planned",
+   "flags": []
+  },
+  {
+   "name": "channel-watch",
+   "layer": "ف52 فريق القنوات",
+   "schedule": "أسبوعي",
+   "purpose": "مراقبة أدوات القنوات من الرادار",
+   "ai_step": "تصنيف (Workers AI)",
+   "status": "planned",
+   "flags": [
+    "لا نشر ولا إرسال: بحث فقط"
+   ]
+  },
+  {
+   "name": "gig-keywords",
+   "layer": "ف53 فريق العمل الحر",
+   "schedule": "أسبوعي",
+   "purpose": "كلمات مفتاحية لعروض العمل الحر",
+   "ai_step": "تجميع (Groq)",
+   "status": "planned",
+   "flags": [
+    "لا تقديم على شيء بدون كلامك"
+   ]
+  },
+  {
+   "name": "job-feed",
+   "layer": "ف54 فريق التقديم الوظيفي",
+   "schedule": "أسبوعي",
+   "purpose": "قائمة أدوات التقديم",
+   "ai_step": "تصنيف (Workers AI)",
+   "status": "planned",
+   "flags": [
+    "لا تقديم تلقائي"
+   ]
+  },
+  {
+   "name": "constitution-sync",
+   "layer": "ل6 البحث والتطوير",
+   "schedule": "-",
+   "purpose": "مزامنة الدستور",
+   "ai_step": "لا شيء",
+   "status": "closed",
+   "flags": [
+    "محتاج مفتاح Google: مقفول لحد موافقتك"
+   ]
+  }
+ ],
+ "org": {
+  "officer": "ل7 مسئول الموارد والمحفظة",
+  "team": "ف57 فريق الموارد الذكية والمحفظة",
+  "units": [
+   "و20 حصص الذكاء والتوجيه (E49)",
+   "و21 محفظة الـ workflows (E50)",
+   "و22 القياس ومنع الهدر (E51)"
+  ]
+ }
+}

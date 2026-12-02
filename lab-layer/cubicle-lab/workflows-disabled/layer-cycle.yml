@@ -1,0 +1,110 @@
+name: layer-cycle
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: layer-cycle
+  cancel-in-progress: false
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: run all layer checks (no keys, public data only)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, glob, time, hashlib, datetime, urllib.request, subprocess
+          now = datetime.datetime.now(datetime.timezone.utc)
+          def age_h(path, key="generated_at"):
+              try:
+                  t = json.load(open(path))[key]
+                  return (now - datetime.datetime.fromisoformat(t.replace("Z", "+00:00"))).total_seconds() / 3600
+              except Exception:
+                  return None
+          def get(url, timeout=20):
+              t0 = time.time()
+              r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "layer-cycle"}), timeout=timeout)
+              b = r.read()
+              return r.status, round((time.time() - t0) * 1000), b
+          def gh(path):
+              out = subprocess.run(["gh", "api", path], capture_output=True, text=True, timeout=40).stdout
+              return json.loads(out)
+          res = {}
+          def layer(n, fn):
+              try:
+                  ok, info = fn()
+              except Exception as e:
+                  ok, info = False, {"error": type(e).__name__}
+              res[str(n)] = {"ok": bool(ok), "at": now.isoformat(), "info": info}
+          def l0():
+              s, ms, b = get("https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5")
+              t = json.loads(b)["data"]["timings"]
+              h = age_h("public/health.json")
+              return s == 200 and "Fajr" in t, {"Fajr": t["Fajr"], "Dhuhr": t["Dhuhr"], "Maghrib": t["Maghrib"], "health_age_h": None if h is None else round(h, 1), "ms": ms}
+          def l1():
+              a = hashlib.sha1(open("public/index.html", "rb").read()).hexdigest()
+              b = hashlib.sha1(open("public/command.html", "rb").read()).hexdigest()
+              o = len(json.load(open("public/org.json"))["agents"])
+              g = len(json.load(open("public/agents.json"))["agents"])
+              return a == b and o == g, {"index_eq_command": a == b, "org": o, "feed": g}
+          def l2():
+              r = json.load(open("public/radar.json"))
+              c = {k: len(v) for k, v in r["teams"].items()}
+              h = age_h("public/radar.json")
+              return h is not None and h < 8 and sum(c.values()) > 0, {"age_h": None if h is None else round(h, 1), "candidates": c}
+          def l3():
+              repos = gh("users/m-abdelfattah-rd/repos?per_page=100")
+              forks = [x["name"] for x in repos if x.get("fork")]
+              return len(repos) > 0, {"public_repos": len(repos), "forks": forks}
+          def l4():
+              out = {}
+              ok = True
+              for k, u in (("github_io", "https://m-abdelfattah-rd.github.io/cubicle/"), ("pages_dev_access", "https://presidential-office-git.pages.dev/")):
+                  try:
+                      s, ms, _ = get(u)
+                      out[k] = [s, ms]; ok = ok and s == 200
+                  except Exception as e:
+                      out[k] = [getattr(e, "code", type(e).__name__)]
+                      if k == "github_io": ok = False
+              return ok, out
+          def l5():
+              bad = []
+              for f in glob.glob("public/*.json"):
+                  try: json.load(open(f))
+                  except Exception: bad.append(f)
+              h = age_h("public/health.json")
+              return not bad, {"json_files": len(glob.glob("public/*.json")), "invalid": bad, "health_age_h": None if h is None else round(h, 1)}
+          def l6():
+              u = json.load(open("public/usage.json"))["gemini"]
+              r = json.load(open("public/resources.json"))
+              return u.get("last_status") == "ok", {"gemini_status": u.get("last_status"), "calls_today": u.get("calls_today"), "sources": len(r["sources"])}
+          def l7():
+              t = json.load(open("public/radar.json"))["teams"]
+              n = {k: len(v) for k, v in t.items() if k.startswith(("f53", "f54"))}
+              return sum(n.values()) > 0, n
+          def l8():
+              d = json.load(open("public/digest.json"))
+              return bool(d.get("text")), {"digest_chars": len(d.get("text") or ""), "age_h": round(age_h("public/digest.json") or 0, 1)}
+          def l9():
+              runs = gh("repos/m-abdelfattah-rd/cubicle/actions/runs?per_page=20&status=completed")["workflow_runs"]
+              ok = sum(1 for r in runs if r["conclusion"] == "success")
+              return len(runs) > 0 and ok / len(runs) >= 0.7, {"recent_runs": len(runs), "success": ok}
+          for n, f in enumerate([l0, l1, l2, l3, l4, l5, l6, l7, l8, l9]):
+              layer(n, f)
+          json.dump({"generated_at": now.isoformat(), "layers": res}, open("public/cycles.json", "w"), ensure_ascii=False, indent=1)
+          print({k: v["ok"] for k, v in res.items()})
+          PY
+      - name: commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "layer-cycle-bot"
+          git config user.email "layer-cycle-bot@users.noreply.github.com"
+          git add public/cycles.json
+          git diff --cached --quiet && echo "no change" || (git commit -m "layer-cycle: results" && (for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep $((i*5)); done) && gh workflow run office-feed.yml)

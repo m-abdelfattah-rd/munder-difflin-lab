@@ -1,0 +1,68 @@
+name: publish-preflight
+on:
+  workflow_dispatch:
+    inputs:
+      video_path:
+        description: "path to a sanitized draft video IN THIS REPO (no private media in public repo)"
+        required: false
+        default: ""
+      title:
+        description: "candidate video title to lint"
+        required: false
+        default: ""
+      cover_path:
+        description: "optional cover image path in this repo"
+        required: false
+        default: ""
+      self_test:
+        description: "true = generate a synthetic fixture video in the runner and check it (no repo media needed)"
+        required: false
+        default: "false"
+      min_width:
+        required: false
+        default: "1280"
+      min_height:
+        required: false
+        default: "720"
+      max_duration_s:
+        required: false
+        default: "900"
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: install ffmpeg (runner image lacks it)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: generate synthetic fixture (self_test mode)
+        if: ${{ inputs.self_test == 'true' }}
+        run: |
+          ffmpeg -y -v error -f lavfi -i "testsrc=duration=6:size=1280x720:rate=25" \
+            -f lavfi -i "sine=frequency=440:duration=6" -shortest /tmp/fixture.mp4
+          ffmpeg -y -v error -f lavfi -i "testsrc=duration=1:size=1920x1080:rate=1" \
+            -frames:v 1 /tmp/fixture_cover.png
+      - name: preflight report (report only, no publishing)
+        run: |
+          if [ "${{ inputs.self_test }}" = "true" ]; then
+            V=/tmp/fixture.mp4; C=/tmp/fixture_cover.png
+          else
+            V="${{ inputs.video_path }}"; C="${{ inputs.cover_path }}"
+            test -n "$V" || { echo "video_path required unless self_test=true"; exit 2; }
+          fi
+          python3 ci/video_preflight.py \
+            --video "$V" \
+            --title "${{ inputs.title }}" \
+            ${C:+--cover "$C"} \
+            --min-width "${{ inputs.min_width }}" --min-height "${{ inputs.min_height }}" \
+            --max-duration-s "${{ inputs.max_duration_s }}" \
+            --out preflight-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preflight-report
+          path: preflight-report.json
+          retention-days: 14

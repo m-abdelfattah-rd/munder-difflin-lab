@@ -1,0 +1,79 @@
+name: eval
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "freeze | gen | controls | arms | blind | evaluate | score"
+        required: true
+      run_no:
+        description: "generation run number (1..3)"
+        default: "1"
+      arm:
+        description: "arms stage: A or B"
+        default: "A"
+      rep:
+        description: "arms/blind repetition number"
+        default: "1"
+      first:
+        description: "arms stage: only first N inputs (0 = all)"
+        default: "0"
+      prefix:
+        description: "blind/evaluate/score file prefix"
+        default: "main"
+      with_controls:
+        description: "blind stage: include controls (yes/no)"
+        default: "no"
+      arms:
+        description: "blind stage: comma list of arms to include, e.g. A,B"
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: eval
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: "install arm dependencies (MIT), only for the arms stage"
+        if: ${{ inputs.stage == 'arms' }}
+        run: pip install -q langgraph langchain-google-genai "crewai[google-genai]"
+      - name: "run stage (Gemini free tier only, 6 s spacing, drafts only)"
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          STAGE: ${{ inputs.stage }}
+          RUN_NO: ${{ inputs.run_no }}
+          ARM: ${{ inputs.arm }}
+          REP: ${{ inputs.rep }}
+          FIRST: ${{ inputs.first }}
+          PREFIX: ${{ inputs.prefix }}
+          WITH_CONTROLS: ${{ inputs.with_controls }}
+          ARMS: ${{ inputs.arms }}
+        run: |
+          cd eval
+          case "$STAGE" in
+            freeze) python3 freeze.py ;;
+            gen) python3 gen.py "$RUN_NO" ;;
+            controls) python3 make_controls.py "outputs/gen_r${RUN_NO}.json" ;;
+            arms) if [ "$FIRST" != "0" ]; then python3 arms.py "$ARM" "$RUN_NO" "$REP" --first "$FIRST"; else python3 arms.py "$ARM" "$RUN_NO" "$REP"; fi ;;
+            blind)
+              EXTRA=""
+              [ "$WITH_CONTROLS" = "yes" ] && EXTRA="$EXTRA --controls"
+              [ -n "$ARMS" ] && EXTRA="$EXTRA --arms $ARMS"
+              python3 make_blind.py "$PREFIX" "$RUN_NO" --rep "$REP" $EXTRA ;;
+            evaluate) python3 eval_model.py "outputs/${PREFIX}_blind.json" "outputs/${PREFIX}_model_eval.json" --max-calls 10 ;;
+            score) python3 score_rules.py "outputs/${PREFIX}_blind.json" "outputs/${PREFIX}_rules.json" ;;
+            *) echo "unknown stage"; exit 2 ;;
+          esac
+      - name: commit eval artifacts
+        run: |
+          git config user.name "eval-bot"; git config user.email "eval-bot@users.noreply.github.com"
+          git add eval
+          git diff --cached --quiet && echo "no change" || (git commit -m "eval: stage ${{ inputs.stage }}" && (for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null; sleep $((i*5)); done))

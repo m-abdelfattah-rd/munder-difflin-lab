@@ -1,0 +1,55 @@
+name: layers-ops
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: layers-ops
+  cancel-in-progress: false
+jobs:
+  ops:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build health.json (layers, links, repos)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, datetime, subprocess, urllib.request
+          org = json.load(open('public/org.json'))
+          feed = json.load(open('public/agents.json'))
+          names = {"lg":"ل اللجنة التنفيذية","tc":"ت وحدات التنسيق","op":"و الوحدات التشغيلية","tm":"ف الفرق","ly":"L طبقات الأدوار","el":"E العناصر"}
+          layers = []
+          for p, n in names.items():
+              ids = [a for a in org["agents"] if a["id"].startswith(p)]
+              run = [a for a in feed["agents"] if a["id"].startswith(p) and a.get("status") == "running"]
+              layers.append({"name": n, "count": len(ids), "running": len(run)})
+          urls = [("المكتب GitHub Pages","https://m-abdelfattah-rd.github.io/cubicle/"),("الخريطة GitHub Pages","https://m-abdelfattah-rd.github.io/cubicle/structure.html"),("المكتب Cloudflare","https://presidential-office.pages.dev/"),("الخريطة Cloudflare","https://presidential-office.pages.dev/structure.html"),("لوحة الأداء","https://m-abdelfattah-rd.github.io/open-ATS/dev/bench/")]
+          links = []
+          for name, u in urls:
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent":"layers-ops"}), timeout=20)
+                  st = r.status
+              except Exception as e:
+                  st = getattr(e, "code", "error")
+              links.append({"name": name, "url": u, "status": st, "ok": st == 200})
+          repos = []
+          for r in ["m-abdelfattah-rd/cubicle","m-abdelfattah-rd/open-ATS","m-abdelfattah-rd/amagi-clipper"]:
+              out = subprocess.run(["gh","api","repos/"+r+"/commits?per_page=1","--jq",".[0].commit.author.date"],capture_output=True,text=True,timeout=30).stdout.strip()
+              if out: repos.append({"name": r.split("/")[1], "last_commit": out})
+          h = {"generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), "layers": layers, "links": links, "repos": repos}
+          json.dump(h, open("public/health.json","w"), ensure_ascii=False, indent=1)
+          print("health ok", len(links), "links")
+          PY
+      - name: commit and deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "office-feed-bot"
+          git config user.email "office-feed-bot@users.noreply.github.com"
+          git add public/health.json
+          git diff --cached --quiet && echo "no change" || (git commit -m "layers-ops: refresh health.json" && git pull --rebase && git push && gh workflow run pages.yml)
